@@ -1061,7 +1061,7 @@
       "error": "Fout bij badge: {error}"
     },
     "help": {
-      "list_link": "Alle commando's: {url} | help <commando> = uitleg",
+      "list_link": "Commando's: {url} | help <commando> = uitleg",
       "list_lang": "nl",
       "sample_suffix": " | help <cmd>=uitleg, helpall=alles"
     },

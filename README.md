@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/vipje/Meshcore-bot-for-Home-Assistant/actions/workflows/tests.yml/badge.svg)](https://github.com/vipje/Meshcore-bot-for-Home-Assistant/actions/workflows/tests.yml)
 
-*[English](README.md) · [Nederlands](README.nl.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Dansk](README.da.md) · [Español](README.es.md)*
+*[English](README.md) · [Nederlands](readme/README.nl.md) · [Deutsch](readme/README.de.md) · [Français](readme/README.fr.md) · [Dansk](readme/README.da.md) · [Español](readme/README.es.md)*
 
 > **Based on [agessaman/meshcore-bot](https://github.com/agessaman/meshcore-bot)** by Adam Gessaman and others (MIT).
 > This repository turns it into Home Assistant add-ons and adds its own commands, games and a Home Assistant layer.
@@ -111,7 +111,7 @@ on the dashboard's Plugins page to send nothing at all.
 
 ## Commands
 
-The full list of commands is in **[COMMANDS.en.md](COMMANDS.en.md)** (also in [Nederlands](COMMANDS.md), [Deutsch](COMMANDS.de.md), [Français](COMMANDS.fr.md), [Dansk](COMMANDS.da.md) and [Español](COMMANDS.es.md)). On the mesh you can also type `help`: the bot
+The full list of commands is in **[COMMANDS.en.md](commands/COMMANDS.en.md)** (also in [Nederlands](commands/COMMANDS.md), [Deutsch](commands/COMMANDS.de.md), [Français](commands/COMMANDS.fr.md), [Dansk](commands/COMMANDS.da.md) and [Español](commands/COMMANDS.es.md)). On the mesh you can also type `help`: the bot
 sends the link to that list, and `help <command>` explains one command.
 
 The placeholders you can use in the `test` reply and in keyword replies (`{sender}`, `{snr}`, `{hops_label}`, ...) are in

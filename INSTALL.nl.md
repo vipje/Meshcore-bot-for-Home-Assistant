@@ -1,6 +1,6 @@
 # Installeren, stap voor stap
 
-*[English](INSTALL.md) · terug naar de [README](README.nl.md)*
+*[English](INSTALL.md) · terug naar de [README](readme/README.nl.md)*
 
 Deze handleiding brengt je van een lege Home Assistant naar een bot die antwoordt op de mesh. We gaan ervan uit dat je
 radio al de MeshCore **companion (USB)** firmware heeft. Elke optie staat ook uitgelegd in het tabblad **Documentatie** van
@@ -23,7 +23,7 @@ elke add-on (Engels).
 - **Je eigen publieke sleutel** (64 tekens). Die vind je in je MeshCore-app, bij de instellingen van je eigen node. Daarmee
   weet de bot wie zijn beheerder is.
 - **Welke kanalen gaat de bot gebruiken?** Vraag eerst in je regio welke kanalen al een bot hebben (zie
-  [De mesh delen met andere bots](README.nl.md#de-mesh-delen-met-andere-bots)). Gebruikelijk is een kanaal `#bot` voor
+  [De mesh delen met andere bots](readme/README.nl.md#de-mesh-delen-met-andere-bots)). Gebruikelijk is een kanaal `#bot` voor
   commando's en `#test` om te testen; laat het openbare kanaal aan de mensen.
 
 ## 2. De repository toevoegen

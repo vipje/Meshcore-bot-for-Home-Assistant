@@ -206,20 +206,41 @@ for _page in sorted((addon / "local_web").glob("*.html")):
     _src = _page.read_text(encoding="utf-8")
     if "new Chart" in _src:
         check("vendor/chart.js/chart.umd.js" in _src, f"{_page.name} laadt Chart.js zelf")
-# every command list (nl, en, de, fr, da, es) names the same commands, in the same order
+# every command list (commands/, nl, en, de, fr, da, es) names the same commands, in the same order
 import re as _re
 _root = _pl.Path(__file__).resolve().parent.parent
 _cmds = lambda t: [c.split()[0] for c in _re.findall(r"^\| `([^`]+)`", t, _re.M)]   # "f1 stand" / "f1 standings" = f1
-_nl = _cmds((_root / "COMMANDS.md").read_text(encoding="utf-8"))
+_lists = _root / "commands"
+_nl = _cmds((_lists / "COMMANDS.md").read_text(encoding="utf-8"))
 for _lang in ("en", "de", "fr", "da", "es"):
-    _other = _cmds((_root / f"COMMANDS.{_lang}.md").read_text(encoding="utf-8"))
-    check(_nl and _nl == _other, f"COMMANDS.md en COMMANDS.{_lang}.md noemen dezelfde commando's ({len(_nl)} / {len(_other)}; verschil: {sorted(set(_nl) ^ set(_other))})")
+    _other = _cmds((_lists / f"COMMANDS.{_lang}.md").read_text(encoding="utf-8"))
+    check(_nl and _nl == _other, f"commands/COMMANDS.md en COMMANDS.{_lang}.md noemen dezelfde commando's ({len(_nl)} / {len(_other)}; verschil: {sorted(set(_nl) ^ set(_other))})")
 # every README and command list links to all six languages
-for _name in ("README", "COMMANDS"):
-    for _f in sorted(_root.glob(f"{_name}*.md")):
-        _t = _f.read_text(encoding="utf-8")
-        _want = [f"{_name}.md", f"{_name}.en.md" if _name == "COMMANDS" else f"{_name}.nl.md"] + [f"{_name}.{l}.md" for l in ("de", "fr", "da", "es")]
-        check(all(f"({w})" in _t for w in _want), f"{_f.name} linkt naar alle zes talen")
+_docs = [_root / "README.md"] + sorted((_root / "readme").glob("README.*.md")) + sorted(_lists.glob("COMMANDS*.md"))
+for _f in _docs:
+    _t = _f.read_text(encoding="utf-8")
+    _name = "COMMANDS" if _f.name.startswith("COMMANDS") else "README"
+    _want = [f"{_name}.md", f"{_name}.en.md" if _name == "COMMANDS" else f"{_name}.nl.md"] + [f"{_name}.{l}.md" for l in ("de", "fr", "da", "es")]
+    _links = _re.findall(r"\]\(([^)#]+)\)", _t)
+    check(all(any(l == w or l.endswith("/" + w) for l in _links) for w in _want), f"{_f.relative_to(_root)} linkt naar alle zes talen")
+# the two old root files stay as a pointer for bots up to 1.7.1 (their help link goes there)
+for _stub in ("COMMANDS.md", "COMMANDS.en.md"):
+    _t = (_root / _stub).read_text(encoding="utf-8")
+    check("](commands/COMMANDS.md)" in _t and "](commands/COMMANDS.es.md)" in _t and "| `" not in _t, f"{_stub} in de hoofdmap verwijst naar commands/")
+# every relative link in the documentation points at a file that exists
+_bad = []
+for _f in _docs + [_root / n for n in ("COMMANDS.md", "COMMANDS.en.md", "INSTALL.md", "INSTALL.nl.md", "PLACEHOLDERS.md",
+                                        "PLACEHOLDERS.en.md")] + [_root / "meshcore-bot" / "README.md", _root / "meshcore-bot" / "DOCS.md"]:
+    for _u in _re.findall(r"\]\(([^)#]+)(?:#[^)]*)?\)", _f.read_text(encoding="utf-8")):
+        if _u.startswith(("http://", "https://", "mailto:")):
+            if "/blob/main/" in _u and "vipje/Meshcore-bot-for-Home-Assistant" in _u:
+                _target = _root / _u.split("/blob/main/", 1)[1]
+                if not _target.exists():
+                    _bad.append(f"{_f.relative_to(_root)} -> {_u}")
+            continue
+        if not (_f.parent / _u).resolve().exists():
+            _bad.append(f"{_f.relative_to(_root)} -> {_u}")
+check(not _bad, f"alle links in de documentatie kloppen ({_bad[:6]})")
 
 print(f"\n{len(fails)} fouten")
 sys.exit(1 if fails else 0)

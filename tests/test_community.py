@@ -657,8 +657,8 @@ async def main():
     from modules.command_manager import CommandManager
     from modules.commands.help_command import HelpCommand
     URL = "https://github.com/example/meshcore-bot-commands"
-    for lang, expect in (("nl", f"Alle commando's: {URL} | help <commando> = uitleg"),
-                         ("en", f"All commands: {URL} | help <command> = details")):
+    for lang, expect in (("nl", f"Commando's: {URL} | help <commando> = uitleg"),
+                         ("en", f"Commands: {URL} | help <command> = details")):
         b = make_bot(db, {"Help_Command": {"list_url": URL}})
         b.translator = Translator(lang, "translations/", "local/translations")
         b.config["Localization"] = {"language": lang}
@@ -667,15 +667,16 @@ async def main():
         text = CommandManager.get_general_help(fake, MeshMessage(content="help", sender_id="Piet", channel="#test"))
         check(text == expect and len(text.encode()) <= 130, f"help ({lang}) met link op de kaart: {text!r}")
     # the real link of the published repository must fit one mesh message in every language
-    REAL = "https://github.com/vipje/Meshcore-bot-for-Home-Assistant/blob/main/COMMANDS.md"
-    for lang in ("nl", "en", "de", "fr", "da"):
+    REAL = "https://github.com/vipje/Meshcore-bot-for-Home-Assistant/blob/main/COMMANDS.md"   # as set on cards up to 1.7.0
+    LISTS = "https://github.com/vipje/Meshcore-bot-for-Home-Assistant/blob/main/commands/"
+    for lang in ("nl", "en", "de", "fr", "da", "es"):
         b = make_bot(db, {"Help_Command": {"list_url": REAL}})
         b.translator = Translator(lang, "translations/", "local/translations")
         b.config["Localization"] = {"language": lang}
         hc = HelpCommand(b)
         fake = types.SimpleNamespace(bot=b, commands={"help": hc, "dx": C.DxCommand(b)})
         text = CommandManager.get_general_help(fake, MeshMessage(content="help", sender_id="Piet", channel="#test"))
-        want = REAL if lang == "nl" else REAL.replace("COMMANDS.md", "COMMANDS.en.md")   # other languages: the English list
+        want = LISTS + ("COMMANDS.md" if lang == "nl" else f"COMMANDS.{lang}.md")   # the list in the asker's language
         check(want in text and len(text.encode()) <= 130, f"help ({lang}) met de echte lijst-link past in 130 bytes: {len(text.encode())} {text!r}")
     b = make_bot(db)
     fake = types.SimpleNamespace(bot=b, commands={"help": HelpCommand(b), "dx": C.DxCommand(b)})

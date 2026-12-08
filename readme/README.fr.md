@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/vipje/Meshcore-bot-for-Home-Assistant/actions/workflows/tests.yml/badge.svg)](https://github.com/vipje/Meshcore-bot-for-Home-Assistant/actions/workflows/tests.yml)
 
-*[English](README.md) · [Nederlands](README.nl.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Dansk](README.da.md) · [Español](README.es.md)*
+*[English](../README.md) · [Nederlands](README.nl.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Dansk](README.da.md) · [Español](README.es.md)*
 
 > **Basé sur [agessaman/meshcore-bot](https://github.com/agessaman/meshcore-bot)** d'Adam Gessaman et d'autres (MIT).
 > Ce dépôt en fait des add-ons Home Assistant et y ajoute ses propres commandes, jeux et une couche Home Assistant.
@@ -16,8 +16,8 @@ français, danois ou espagnol.
 
 | Add-on | Ce qu'il fait |
 |---|---|
-| [MeshCore Proxy](meshcore-proxy/) | Partage une radio (USB, ou un companion WiFi) via TCP, pour que meshcore-ha et le bot puissent l'utiliser en même temps. |
-| [MeshCore Bot](meshcore-bot/) | [agessaman/meshcore-bot](https://github.com/agessaman/meshcore-bot) en add-on : tous les réglages dans Home Assistant et sur le tableau de bord, un tableau de bord dans la barre latérale de HA, room server, webhook, notifications et beaucoup de commandes et jeux en plus. |
+| [MeshCore Proxy](../meshcore-proxy/) | Partage une radio (USB, ou un companion WiFi) via TCP, pour que meshcore-ha et le bot puissent l'utiliser en même temps. |
+| [MeshCore Bot](../meshcore-bot/) | [agessaman/meshcore-bot](https://github.com/agessaman/meshcore-bot) en add-on : tous les réglages dans Home Assistant et sur le tableau de bord, un tableau de bord dans la barre latérale de HA, room server, webhook, notifications et beaucoup de commandes et jeux en plus. |
 
 ```
                     ┌──────────────┐
@@ -52,22 +52,22 @@ Cliquez sur le bouton pour ajouter ce dépôt à votre Home Assistant, ou suivez
    haut, ou *Settings → Setup*) : les canaux où le bot répond (lus depuis votre radio), quels groupes de commandes sont
    actifs, et quelques extras, sur une seule page. Tout s'affine ensuite sur la page *Plugins*.
 
-**Pas à pas, avec explications : [INSTALL.md](INSTALL.md)** (en anglais ; en néerlandais : [INSTALL.nl.md](INSTALL.nl.md)).
+**Pas à pas, avec explications : [INSTALL.md](../INSTALL.md)** (en anglais ; en néerlandais : [INSTALL.nl.md](../INSTALL.nl.md)).
 Toutes les options sont dans l'onglet **Documentation** de chaque add-on.
 
 ## Captures d'écran
 
 *Plugins* : une carte par commande et service (ici l'indication du canal public)
 
-![Plugins](docs/images/plugins.png)
+![Plugins](../docs/images/plugins.png)
 
 *Jeux* : tous les classements, sans les bots (noms floutés ici)
 
-![Jeux](docs/images/games.png)
+![Jeux](../docs/images/games.png)
 
 *Radar des canaux* : quels canaux hashtag sont actifs autour du bot
 
-![Radar des canaux](docs/images/radar.png)
+![Radar des canaux](../docs/images/radar.png)
 
 ## Partager le mesh avec d'autres bots
 
@@ -115,13 +115,13 @@ bord pour ne rien envoyer du tout.
 
 ## Commandes
 
-La liste complète des commandes est dans **[COMMANDS.fr.md](COMMANDS.fr.md)** (aussi en
-[Nederlands](COMMANDS.md), [English](COMMANDS.en.md), [Deutsch](COMMANDS.de.md), [Dansk](COMMANDS.da.md) et
-[Español](COMMANDS.es.md)). Sur le mesh, vous pouvez aussi taper `help` : le bot envoie le lien vers cette liste, et
+La liste complète des commandes est dans **[COMMANDS.fr.md](../commands/COMMANDS.fr.md)** (aussi en
+[Nederlands](../commands/COMMANDS.md), [English](../commands/COMMANDS.en.md), [Deutsch](../commands/COMMANDS.de.md), [Dansk](../commands/COMMANDS.da.md) et
+[Español](../commands/COMMANDS.es.md)). Sur le mesh, vous pouvez aussi taper `help` : le bot envoie le lien vers cette liste, et
 `help <commande>` explique une commande.
 
 Les variables utilisables dans la réponse de `test` et dans les réponses à mots-clés (`{sender}`, `{snr}`,
-`{hops_label}`, ...) sont dans **[PLACEHOLDERS.en.md](PLACEHOLDERS.en.md)** (en néerlandais : [PLACEHOLDERS.md](PLACEHOLDERS.md)).
+`{hops_label}`, ...) sont dans **[PLACEHOLDERS.en.md](../PLACEHOLDERS.en.md)** (en néerlandais : [PLACEHOLDERS.md](../PLACEHOLDERS.md)).
 
 ## Merci
 
@@ -142,4 +142,4 @@ Ce projet s'appuie sur le travail d'autres :
   Nager.Date (jours fériés), Open Trivia DB (quiz), Storingradar (pannes) et ESPN (sport).
 - **Traduction espagnole** par Watanakas.
 
-Licence : MIT, voir [LICENSE](LICENSE). Le bot d'origine a sa propre licence MIT.
+Licence : MIT, voir [LICENSE](../LICENSE). Le bot d'origine a sa propre licence MIT.

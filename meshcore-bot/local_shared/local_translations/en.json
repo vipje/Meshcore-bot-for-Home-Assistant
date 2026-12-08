@@ -676,7 +676,7 @@
       "error": "badge error: {error}"
     },
     "help": {
-      "list_link": "All commands: {url} | help <command> = details",
+      "list_link": "Commands: {url} | help <command> = details",
       "list_lang": "en",
       "sample_suffix": " | help <cmd>=details, helpall=all"
     },

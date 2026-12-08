@@ -676,8 +676,8 @@
       "error": "Fehler bei badge: {error}"
     },
     "help": {
-      "list_link": "Alle Befehle: {url} | help <Befehl> = Erklärung",
-      "list_lang": "en",
+      "list_link": "Befehle: {url} | help <Befehl> = Erklärung",
+      "list_lang": "de",
       "sample_suffix": " | help <cmd>=Details, helpall=alle"
     },
     "wx": {

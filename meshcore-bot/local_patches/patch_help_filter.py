@@ -184,9 +184,16 @@ patch(
         list_url = (self.bot.config.get('Help_Command', 'list_url', fallback='') or '').strip()
         if list_url:
             if help_cmd is not None and hasattr(help_cmd, 'translate'):
-                # COMMANDS.md is Dutch: someone who writes in another language gets COMMANDS.en.md next to it
-                if list_url.endswith('/COMMANDS.md') and help_cmd.translate('commands.help.list_lang') != 'nl':
-                    list_url = list_url[:-len('COMMANDS.md')] + 'COMMANDS.en.md'
+                # The add-on's own list (COMMANDS.md, Dutch; since 1.7.1 in the folder commands/, one file per language):
+                # the link points at the list in the language of the person who asks.
+                if list_url.endswith('/COMMANDS.md'):
+                    base = list_url[:-len('COMMANDS.md')]
+                    if not base.endswith('/commands/'):
+                        base += 'commands/'
+                    lang = str(help_cmd.translate('commands.help.list_lang') or 'en').strip().lower()
+                    if lang not in ('nl', 'en', 'de', 'fr', 'da', 'es'):
+                        lang = 'en'
+                    list_url = base + ('COMMANDS.md' if lang == 'nl' else f'COMMANDS.{lang}.md')
                 return help_cmd.translate('commands.help.list_link', url=list_url)
             return f"All commands: {list_url} | help <command> = details"
         primary_names = sorted({

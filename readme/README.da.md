@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/vipje/Meshcore-bot-for-Home-Assistant/actions/workflows/tests.yml/badge.svg)](https://github.com/vipje/Meshcore-bot-for-Home-Assistant/actions/workflows/tests.yml)
 
-*[English](README.md) · [Nederlands](README.nl.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Dansk](README.da.md) · [Español](README.es.md)*
+*[English](../README.md) · [Nederlands](README.nl.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Dansk](README.da.md) · [Español](README.es.md)*
 
 > **Bygget på [agessaman/meshcore-bot](https://github.com/agessaman/meshcore-bot)** af Adam Gessaman og andre (MIT).
 > Dette repository gør det til Home Assistant-add-ons og tilføjer egne kommandoer, spil og et Home Assistant-lag.
@@ -15,8 +15,8 @@ svarer på hollandsk, engelsk, tysk, fransk, dansk eller spansk.
 
 | Add-on | Hvad den gør |
 |---|---|
-| [MeshCore Proxy](meshcore-proxy/) | Deler én radio (USB eller en WiFi-companion) via TCP, så meshcore-ha og botten kan bruge den samtidig. |
-| [MeshCore Bot](meshcore-bot/) | [agessaman/meshcore-bot](https://github.com/agessaman/meshcore-bot) som add-on: alle indstillinger i Home Assistant og på dashboardet, et dashboard i HA's sidepanel, room server, webhook, notifikationer og mange ekstra kommandoer og spil. |
+| [MeshCore Proxy](../meshcore-proxy/) | Deler én radio (USB eller en WiFi-companion) via TCP, så meshcore-ha og botten kan bruge den samtidig. |
+| [MeshCore Bot](../meshcore-bot/) | [agessaman/meshcore-bot](https://github.com/agessaman/meshcore-bot) som add-on: alle indstillinger i Home Assistant og på dashboardet, et dashboard i HA's sidepanel, room server, webhook, notifikationer og mange ekstra kommandoer og spil. |
 
 ```
                     ┌──────────────┐
@@ -51,22 +51,22 @@ Klik på knappen for at tilføje dette repository til din Home Assistant, eller 
    kanaler, botten svarer i (læst fra din radio), hvilke kommandogrupper der er slået til, og et par ekstra ting, på én
    side. Alt kan finjusteres bagefter på siden *Plugins*.
 
-**Trin for trin, med forklaringer: [INSTALL.md](INSTALL.md)** (på engelsk; på hollandsk: [INSTALL.nl.md](INSTALL.nl.md)).
+**Trin for trin, med forklaringer: [INSTALL.md](../INSTALL.md)** (på engelsk; på hollandsk: [INSTALL.nl.md](../INSTALL.nl.md)).
 Alle indstillinger står under fanen **Dokumentation** i hver add-on.
 
 ## Skærmbilleder
 
 *Plugins*: ét kort pr. kommando og tjeneste (her hintet i den offentlige kanal)
 
-![Plugins](docs/images/plugins.png)
+![Plugins](../docs/images/plugins.png)
 
 *Spil*: alle stillinger, uden bots (navne sløret her)
 
-![Spil](docs/images/games.png)
+![Spil](../docs/images/games.png)
 
 *Kanalradar*: hvilke hashtag-kanaler der er aktive omkring botten
 
-![Kanalradar](docs/images/radar.png)
+![Kanalradar](../docs/images/radar.png)
 
 ## Del meshet med andre bots
 
@@ -112,13 +112,13 @@ ikke at sende noget.
 
 ## Kommandoer
 
-Den fulde liste over kommandoer står i **[COMMANDS.da.md](COMMANDS.da.md)** (også på
-[Nederlands](COMMANDS.md), [English](COMMANDS.en.md), [Deutsch](COMMANDS.de.md), [Français](COMMANDS.fr.md) og
-[Español](COMMANDS.es.md)). På meshet kan du også skrive `help`: botten sender linket til listen, og `help <kommando>`
+Den fulde liste over kommandoer står i **[COMMANDS.da.md](../commands/COMMANDS.da.md)** (også på
+[Nederlands](../commands/COMMANDS.md), [English](../commands/COMMANDS.en.md), [Deutsch](../commands/COMMANDS.de.md), [Français](../commands/COMMANDS.fr.md) og
+[Español](../commands/COMMANDS.es.md)). På meshet kan du også skrive `help`: botten sender linket til listen, og `help <kommando>`
 forklarer én kommando.
 
 De pladsholdere, du kan bruge i `test`-svaret og i nøgleordssvar (`{sender}`, `{snr}`, `{hops_label}`, ...), står i
-**[PLACEHOLDERS.en.md](PLACEHOLDERS.en.md)** (på hollandsk: [PLACEHOLDERS.md](PLACEHOLDERS.md)).
+**[PLACEHOLDERS.en.md](../PLACEHOLDERS.en.md)** (på hollandsk: [PLACEHOLDERS.md](../PLACEHOLDERS.md)).
 
 ## Tak
 
@@ -139,4 +139,4 @@ Dette projekt bygger på andres arbejde:
   Trivia DB (quiz), Storingradar (driftsforstyrrelser) og ESPN (sport).
 - **Spansk oversættelse** af Watanakas.
 
-Licens: MIT, se [LICENSE](LICENSE). Den oprindelige bot har sin egen MIT-licens.
+Licens: MIT, se [LICENSE](../LICENSE). Den oprindelige bot har sin egen MIT-licens.

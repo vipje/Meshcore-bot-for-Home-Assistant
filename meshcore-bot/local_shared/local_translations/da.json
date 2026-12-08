@@ -676,8 +676,8 @@
       "error": "badge-fejl: {error}"
     },
     "help": {
-      "list_link": "Alle kommandoer: {url} | help <kommando> = detaljer",
-      "list_lang": "en",
+      "list_link": "Kommandoer: {url} | help <kommando> = info",
+      "list_lang": "da",
       "sample_suffix": " | help <kmd>=detaljer, helpall=alle",
       "description": "Viser kommandoer. Brug 'help <kommando>' for detaljer.",
       "general": "MeshCore Bot hjælp\n\nTilgængelige kommandoer:\n{commands_list}",

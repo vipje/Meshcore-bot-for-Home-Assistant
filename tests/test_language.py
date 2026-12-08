@@ -133,12 +133,17 @@ fake = types.SimpleNamespace(bot=b, commands={"help": help_mod.HelpCommand(b)},
                              format_keyword_response=lambda t, m: t.replace("{sender}", m.sender_id))
 check(cm_mod.CommandManager.get_general_help(fake, msg) == "Ask me anything, Piet!", "eigen help-tekst op de kaart wint (ook boven de link)")
 check(any(f["key"] == "text" for f in help_mod.HelpCommand.settings_schema), "help-kaart heeft het veld 'Own help text'")
-URL = "https://github.com/vipje/Meshcore-bot-for-Home-Assistant/blob/main/COMMANDS.md"
-for lang, want in (("nl", URL), ("en", URL.replace("COMMANDS.md", "COMMANDS.en.md")), ("de", URL.replace("COMMANDS.md", "COMMANDS.en.md"))):
-    b = make_bot(lang, {"Help_Command": {"list_url": URL}})
-    fake = types.SimpleNamespace(bot=b, commands={"help": help_mod.HelpCommand(b)})
-    text = cm_mod.CommandManager.get_general_help(fake, msg)
-    check(want + " " in text and ("COMMANDS.en.md" in text) == (lang != "nl"), f"help-link in de taal van de schrijver ({lang}): {text!r}")
+URL = "https://github.com/vipje/Meshcore-bot-for-Home-Assistant/blob/main/COMMANDS.md"          # old root link (cards up to 1.7.0)
+NEW = "https://github.com/vipje/Meshcore-bot-for-Home-Assistant/blob/main/commands/COMMANDS.md"  # the list's place since 1.7.1
+LISTS = NEW[:-len("COMMANDS.md")]
+for card in (URL, NEW):
+    for lang in ("nl", "en", "de", "es"):
+        want = LISTS + ("COMMANDS.md" if lang == "nl" else f"COMMANDS.{lang}.md")
+        b = make_bot(lang, {"Help_Command": {"list_url": card}})
+        fake = types.SimpleNamespace(bot=b, commands={"help": help_mod.HelpCommand(b)})
+        text = cm_mod.CommandManager.get_general_help(fake, msg)
+        check(want + " " in text and "/commands/commands/" not in text,
+              f"help-link in de taal van de schrijver ({lang}, kaart {card.rsplit('/', 2)[-2]}): {text!r}")
 b = make_bot("en", {"Help_Command": {"list_url": "https://example.org/mylist"}})
 text = cm_mod.CommandManager.get_general_help(types.SimpleNamespace(bot=b, commands={"help": help_mod.HelpCommand(b)}), msg)
 check("https://example.org/mylist " in text, "een eigen link blijft zoals hij is")

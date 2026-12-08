@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/vipje/Meshcore-bot-for-Home-Assistant/actions/workflows/tests.yml/badge.svg)](https://github.com/vipje/Meshcore-bot-for-Home-Assistant/actions/workflows/tests.yml)
 
-*[English](README.md) · [Nederlands](README.nl.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Dansk](README.da.md) · [Español](README.es.md)*
+*[English](../README.md) · [Nederlands](README.nl.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Dansk](README.da.md) · [Español](README.es.md)*
 
 > **Gebaseerd op [agessaman/meshcore-bot](https://github.com/agessaman/meshcore-bot)** van Adam Gessaman en anderen (MIT).
 > Deze repository maakt daar Home Assistant add-ons van en voegt er eigen commando's, spellen en een Home Assistant-laag
@@ -15,8 +15,8 @@ het Nederlands, Engels, Duits, Frans, Deens of Spaans.
 
 | Add-on | Wat het doet |
 |---|---|
-| [MeshCore Proxy](meshcore-proxy/) | Deelt één radio (USB, of een WiFi-companion) via TCP, zodat meshcore-ha en de bot hem tegelijk kunnen gebruiken. |
-| [MeshCore Bot](meshcore-bot/) | De [agessaman/meshcore-bot](https://github.com/agessaman/meshcore-bot) als add-on: alle instellingen in Home Assistant en op het dashboard, een dashboard in de HA-zijbalk, room server, webhook, meldingen en veel extra commando's en spellen. |
+| [MeshCore Proxy](../meshcore-proxy/) | Deelt één radio (USB, of een WiFi-companion) via TCP, zodat meshcore-ha en de bot hem tegelijk kunnen gebruiken. |
+| [MeshCore Bot](../meshcore-bot/) | De [agessaman/meshcore-bot](https://github.com/agessaman/meshcore-bot) als add-on: alle instellingen in Home Assistant en op het dashboard, een dashboard in de HA-zijbalk, room server, webhook, meldingen en veel extra commando's en spellen. |
 
 ```
                     ┌──────────────┐
@@ -51,21 +51,21 @@ Klik op de knop om deze repository aan je Home Assistant toe te voegen, of volg 
    kanalen waarin de bot antwoordt (gelezen van je radio), welke commandogroepen aan staan en een paar extra's, op één
    pagina. Alles kun je later verfijnen op de pagina *Plugins*.
 
-**Stap voor stap, met uitleg: [INSTALL.nl.md](INSTALL.nl.md).** Alle opties staan in het tabblad **Documentatie** van elke add-on (Engels).
+**Stap voor stap, met uitleg: [INSTALL.nl.md](../INSTALL.nl.md).** Alle opties staan in het tabblad **Documentatie** van elke add-on (Engels).
 
 ## Schermafbeeldingen
 
 *Plugins*: een kaart per commando en service (hier de verwijzing in het openbare kanaal)
 
-![Plugins](docs/images/plugins.png)
+![Plugins](../docs/images/plugins.png)
 
 *Games*: alle standen, zonder bots (namen hier onleesbaar gemaakt)
 
-![Games](docs/images/games.png)
+![Games](../docs/images/games.png)
 
 *Channel radar*: welke hashtag-kanalen er rond de bot actief zijn
 
-![Channel radar](docs/images/radar.png)
+![Channel radar](../docs/images/radar.png)
 
 ## De mesh delen met andere bots
 
@@ -111,11 +111,11 @@ van je bot, sleutels, kanalen, het adres van je radio, je locatie of iets van de
 
 ## Commando's
 
-De volledige lijst met alle commando's en wat ze doen staat in **[COMMANDS.md](COMMANDS.md)** (ook in het [English](COMMANDS.en.md), [Deutsch](COMMANDS.de.md), [Français](COMMANDS.fr.md), [Dansk](COMMANDS.da.md) en [Español](COMMANDS.es.md)). Op de mesh kun je ook
+De volledige lijst met alle commando's en wat ze doen staat in **[COMMANDS.md](../commands/COMMANDS.md)** (ook in het [English](../commands/COMMANDS.en.md), [Deutsch](../commands/COMMANDS.de.md), [Français](../commands/COMMANDS.fr.md), [Dansk](../commands/COMMANDS.da.md) en [Español](../commands/COMMANDS.es.md)). Op de mesh kun je ook
 `help` typen: de bot stuurt dan de link naar die lijst, en `help <commando>` geeft uitleg over één commando.
 
 De plaatsaanduidingen voor het `test`-antwoord en keyword-antwoorden (`{sender}`, `{snr}`, `{hops_label}`, ...) staan in
-**[PLACEHOLDERS.md](PLACEHOLDERS.md)**.
+**[PLACEHOLDERS.md](../PLACEHOLDERS.md)**.
 
 ## Met dank aan
 
@@ -136,4 +136,4 @@ Dit project bouwt voort op het werk van anderen:
   Open Trivia DB (quiz), Storingradar (storingen) en ESPN (sport).
 - **Spaanse vertaling** door Watanakas.
 
-Licentie: MIT, zie [LICENSE](LICENSE). De oorspronkelijke bot valt onder zijn eigen MIT-licentie.
+Licentie: MIT, zie [LICENSE](../LICENSE). De oorspronkelijke bot valt onder zijn eigen MIT-licentie.

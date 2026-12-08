@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/vipje/Meshcore-bot-for-Home-Assistant/actions/workflows/tests.yml/badge.svg)](https://github.com/vipje/Meshcore-bot-for-Home-Assistant/actions/workflows/tests.yml)
 
-*[English](README.md) · [Nederlands](README.nl.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Dansk](README.da.md) · [Español](README.es.md)*
+*[English](../README.md) · [Nederlands](README.nl.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Dansk](README.da.md) · [Español](README.es.md)*
 
 > **Basado en [agessaman/meshcore-bot](https://github.com/agessaman/meshcore-bot)** de Adam Gessaman y otros (MIT).
 > Este repositorio lo convierte en complementos de Home Assistant y añade sus propios comandos, juegos y una capa de Home Assistant.
@@ -15,8 +15,8 @@ usan datos abiertos de los Países Bajos y Bélgica; el bot responde en neerland
 
 | Complemento | Qué hace |
 |---|---|
-| [MeshCore Proxy](meshcore-proxy/) | Comparte una radio (USB, o un companion WiFi) por TCP, para que meshcore-ha y el bot la usen a la vez. |
-| [MeshCore Bot](meshcore-bot/) | [agessaman/meshcore-bot](https://github.com/agessaman/meshcore-bot) como complemento: toda la configuración en Home Assistant y en el panel, un panel en la barra lateral de HA, room server, webhook, notificaciones y muchos comandos y juegos extra. |
+| [MeshCore Proxy](../meshcore-proxy/) | Comparte una radio (USB, o un companion WiFi) por TCP, para que meshcore-ha y el bot la usen a la vez. |
+| [MeshCore Bot](../meshcore-bot/) | [agessaman/meshcore-bot](https://github.com/agessaman/meshcore-bot) como complemento: toda la configuración en Home Assistant y en el panel, un panel en la barra lateral de HA, room server, webhook, notificaciones y muchos comandos y juegos extra. |
 
 ```
                     ┌──────────────┐
@@ -53,22 +53,22 @@ Pulsa el botón para añadir este repositorio a tu Home Assistant, o sigue el pa
 
 Elige `es` en **Language** (en las opciones del complemento) para que el bot responda en español.
 
-**Paso a paso, con explicaciones: [INSTALL.md](INSTALL.md)** (en inglés; en neerlandés: [INSTALL.nl.md](INSTALL.nl.md)).
+**Paso a paso, con explicaciones: [INSTALL.md](../INSTALL.md)** (en inglés; en neerlandés: [INSTALL.nl.md](../INSTALL.nl.md)).
 Todas las opciones están en la pestaña **Documentación** de cada complemento.
 
 ## Capturas de pantalla
 
 *Plugins*: una tarjeta por comando y servicio (aquí el aviso del canal público)
 
-![Plugins](docs/images/plugins.png)
+![Plugins](../docs/images/plugins.png)
 
 *Juegos*: todas las clasificaciones, sin bots (nombres difuminados aquí)
 
-![Juegos](docs/images/games.png)
+![Juegos](../docs/images/games.png)
 
 *Radar de canales*: qué canales hashtag están activos alrededor del bot
 
-![Radar de canales](docs/images/radar.png)
+![Radar de canales](../docs/images/radar.png)
 
 ## Compartir la malla con otros bots
 
@@ -114,13 +114,13 @@ la tarjeta **InstallCount** en la página Plugins del panel para no enviar nada.
 
 ## Comandos
 
-La lista completa de comandos está en **[COMMANDS.es.md](COMMANDS.es.md)** (también en
-[Nederlands](COMMANDS.md), [English](COMMANDS.en.md), [Deutsch](COMMANDS.de.md), [Français](COMMANDS.fr.md) y
-[Dansk](COMMANDS.da.md)). En la malla también puedes escribir `help`: el bot envía el enlace a esa lista, y
+La lista completa de comandos está en **[COMMANDS.es.md](../commands/COMMANDS.es.md)** (también en
+[Nederlands](../commands/COMMANDS.md), [English](../commands/COMMANDS.en.md), [Deutsch](../commands/COMMANDS.de.md), [Français](../commands/COMMANDS.fr.md) y
+[Dansk](../commands/COMMANDS.da.md)). En la malla también puedes escribir `help`: el bot envía el enlace a esa lista, y
 `help <comando>` explica un comando.
 
 Las variables que puedes usar en la respuesta de `test` y en las respuestas por palabra clave (`{sender}`, `{snr}`,
-`{hops_label}`, ...) están en **[PLACEHOLDERS.en.md](PLACEHOLDERS.en.md)** (en neerlandés: [PLACEHOLDERS.md](PLACEHOLDERS.md)).
+`{hops_label}`, ...) están en **[PLACEHOLDERS.en.md](../PLACEHOLDERS.en.md)** (en neerlandés: [PLACEHOLDERS.md](../PLACEHOLDERS.md)).
 
 ## Gracias
 
@@ -141,4 +141,4 @@ Este proyecto se apoya en el trabajo de otros:
   (radiación), Nager.Date (festivos), Open Trivia DB (quiz), Storingradar (averías) y ESPN (deporte).
 - **Traducción al español** de Watanakas.
 
-Licencia: MIT, ver [LICENSE](LICENSE). El bot original tiene su propia licencia MIT.
+Licencia: MIT, ver [LICENSE](../LICENSE). El bot original tiene su propia licencia MIT.
