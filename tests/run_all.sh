@@ -19,10 +19,13 @@ fi
 if [ ! -x "$WORK/venv/bin/python" ]; then
   echo "== creating the test environment"
   python3 -m venv "$WORK/venv" || exit 2
-  "$WORK/venv/bin/pip" install -q flask flask-socketio "flask-compress==1.15" requests pytz python-dateutil aiosqlite \
-      geopy maidenhead aiohttp apscheduler feedparser meshcore pyyaml paho-mqtt pynacl pyserial langdetect || exit 2
+  "$WORK/venv/bin/pip" install -q flask flask-socketio "flask-compress==1.15" requests "pytz>=2026.2" python-dateutil \
+      aiosqlite geopy maidenhead aiohttp apscheduler feedparser meshcore pyyaml paho-mqtt pynacl pyserial langdetect \
+      cryptography || exit 2
 fi
 PY="$WORK/venv/bin/python"
+# upstream v1.3.0 (1.7.0) needs cryptography and pytz 2026.2 or newer: an older test environment gets them too
+"$PY" -c "import cryptography" 2>/dev/null || "$WORK/venv/bin/pip" install -q cryptography "pytz>=2026.2"
 # added later (2.51.6, as in the add-on's Dockerfile): an older test environment gets it too
 "$PY" -c "import langdetect" 2>/dev/null || "$WORK/venv/bin/pip" install -q langdetect
 
