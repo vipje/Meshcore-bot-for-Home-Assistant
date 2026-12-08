@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7.1
+
+- **Repeater, Radar and Bot network pages**: the charts work again. Since 1.7.0 (meshcore-bot v1.3.0) the dashboard no
+  longer loads the chart library on every page, so these pages showed "Chart is not a constructor".
+- **Command list and README in six languages**: German, French, Danish and Spanish next to Dutch and English, with
+  links between them. The command list now names every command, with its own *Sport* and *Admin* sections.
+
 ## 1.7.0
 
 Built on **meshcore-bot v1.3.0** (was v1.1.0). Everything new upstream comes along: weather from MET Norway and
