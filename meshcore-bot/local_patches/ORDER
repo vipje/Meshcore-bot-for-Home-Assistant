@@ -159,6 +159,10 @@ patch_webviewer_ingress.py
 # skip further rounds for 6 hours instead of repeating it for every new contact. See the patch for details.
 patch_contact_capacity_quiet.py
 
+# Stale contacts: a removal the radio answers with "not found" (code 2) counts as removed, and a removed contact
+# leaves meshcore.contacts, so it is not tried again and the contact count is right. See the patch for details.
+patch_stale_contact_gone.py
+
 # The add-on's own keys in sections upstream checks ([Bot], [Feed_Manager], [Help_Command]) are documented in
 # config.ini.example, so the bot no longer warns "unknown key" about them at every start.
 patch_config_example_keys.py

@@ -85,6 +85,7 @@ run "issue #1: autosave, airplanes, path" "$PY" "$HERE/test_issue1_fixes.py" "$S
 run "trace (timeout, tracert) and discover" "$PY" "$HERE/test_trace_discover.py" "$SIM_TREE"
 run "interval advert survives a restart" "$PY" "$HERE/test_advert_interval.py" "$SIM_TREE"
 run "contact cleanup: far repeaters make room" "$PY" "$HERE/test_contact_cleanup.py" "$SIM_TREE"
+run "stale contacts: not found counts as removed" "$PY" "$HERE/test_stale_contact_gone.py" "$SIM_TREE"
 run "problems page (warnings, errors, unanswered)" "$PY" "$HERE/test_problem_log.py" "$SIM_TREE"
 run "LongReplies: split, leave out, at most N parts, log" "$PY" "$HERE/test_long_replies.py" "$SIM_TREE"
 run "plugin cards: settings set again at every start" "$PY" "$HERE/test_startup_overrides.py" "$SIM_TREE"
