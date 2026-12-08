@@ -201,6 +201,11 @@ listed = [l.strip() for l in (addon / "local_patches" / "ORDER").read_text().spl
 present = sorted(p.name for p in (addon / "local_patches").glob("patch_*.py"))
 check(sorted(listed) == present and len(set(listed)) == len(listed), "local_patches/ORDER noemt elke patch precies één keer")
 check("**/__pycache__" in (addon / ".dockerignore").read_text(), ".dockerignore houdt __pycache__ buiten het image")
+# every page of the add-on that draws a chart loads Chart.js itself (upstream v1.3.0 no longer does it in base.html)
+for _page in sorted((addon / "local_web").glob("*.html")):
+    _src = _page.read_text(encoding="utf-8")
+    if "new Chart" in _src:
+        check("vendor/chart.js/chart.umd.js" in _src, f"{_page.name} laadt Chart.js zelf")
 # every command list (nl, en, de, fr, da, es) names the same commands, in the same order
 import re as _re
 _root = _pl.Path(__file__).resolve().parent.parent

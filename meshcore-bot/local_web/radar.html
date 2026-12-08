@@ -227,6 +227,7 @@
 {% endblock %}
 
 {% block extra_js %}
+<script src="{{ url_for('static', filename='vendor/chart.js/chart.umd.js') }}"></script>   {# upstream v1.3.0: each page loads Chart.js itself #}
 <script>
 (function () {
     'use strict';
