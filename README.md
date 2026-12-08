@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/vipje/Meshcore-bot-for-Home-Assistant/actions/workflows/tests.yml/badge.svg)](https://github.com/vipje/Meshcore-bot-for-Home-Assistant/actions/workflows/tests.yml)
 
-*[Nederlands](README.nl.md)*
+*[English](README.md) · [Nederlands](README.nl.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Dansk](README.da.md) · [Español](README.es.md)*
 
 > **Based on [agessaman/meshcore-bot](https://github.com/agessaman/meshcore-bot)** by Adam Gessaman and others (MIT).
 > This repository turns it into Home Assistant add-ons and adds its own commands, games and a Home Assistant layer.
@@ -111,7 +111,7 @@ on the dashboard's Plugins page to send nothing at all.
 
 ## Commands
 
-The full list of commands is in **[COMMANDS.en.md](COMMANDS.en.md)** (in Dutch: [COMMANDS.md](COMMANDS.md)). On the mesh you can also type `help`: the bot
+The full list of commands is in **[COMMANDS.en.md](COMMANDS.en.md)** (also in [Nederlands](COMMANDS.md), [Deutsch](COMMANDS.de.md), [Français](COMMANDS.fr.md), [Dansk](COMMANDS.da.md) and [Español](COMMANDS.es.md)). On the mesh you can also type `help`: the bot
 sends the link to that list, and `help <command>` explains one command.
 
 The placeholders you can use in the `test` reply and in keyword replies (`{sender}`, `{snr}`, `{hops_label}`, ...) are in
@@ -122,7 +122,7 @@ The placeholders you can use in the `test` reply and in keyword replies (`{sende
 This project builds on the work of others:
 
 - **[agessaman/meshcore-bot](https://github.com/agessaman/meshcore-bot)** by Adam Gessaman and others (MIT): the bot itself,
-  with its commands, dashboard and all settings (`config.ini.example`). This add-on uses a fixed version (v1.1.0) and adapts
+  with its commands, dashboard and all settings (`config.ini.example`). This add-on uses a fixed version (v1.3.0) and adapts
   it at build time with small, documented patches (`meshcore-bot/local_patches/`). Questions about the bot itself belong
   there; questions about these add-ons here.
 - **[MeshCore](https://github.com/meshcore-dev/MeshCore)**: the firmware and protocol of the mesh network, and the Python
@@ -133,6 +133,7 @@ This project builds on the work of others:
 - **Open data** for the extra commands: RDW (licence plates), NDW (traffic jams and road works), OVapi (public transport),
   KNMI (weather warnings, earthquakes), Rijkswaterstaat (water levels), CBS (fuel prices), EnergyZero (electricity price),
   Buienradar (rain), OpenStreetMap / Overpass (AEDs, charging points), Safecast (radiation), Nager.Date (public holidays),
-  Open Trivia DB (quiz) and Storingradar (outages).
+  Open Trivia DB (quiz), Storingradar (outages) and ESPN (sport).
+- **Spanish translation** by Watanakas.
 
 Licence: MIT, see [LICENSE](LICENSE). The original bot has its own MIT licence.

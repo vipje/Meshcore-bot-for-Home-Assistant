@@ -1,6 +1,6 @@
 # Commando's van de MeshCore-bot
 
-*[English](COMMANDS.en.md)*
+*[Nederlands](COMMANDS.md) · [English](COMMANDS.en.md) · [Deutsch](COMMANDS.de.md) · [Français](COMMANDS.fr.md) · [Dansk](COMMANDS.da.md) · [Español](COMMANDS.es.md)*
 
 Zo gebruikt de **Vip|HA|🤖**-bot ze; een eigen bot werkt hetzelfde, met de kanalen die je zelf instelt.
 

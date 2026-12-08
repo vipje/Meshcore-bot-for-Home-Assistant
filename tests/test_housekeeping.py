@@ -201,12 +201,20 @@ listed = [l.strip() for l in (addon / "local_patches" / "ORDER").read_text().spl
 present = sorted(p.name for p in (addon / "local_patches").glob("patch_*.py"))
 check(sorted(listed) == present and len(set(listed)) == len(listed), "local_patches/ORDER noemt elke patch precies één keer")
 check("**/__pycache__" in (addon / ".dockerignore").read_text(), ".dockerignore houdt __pycache__ buiten het image")
-# the Dutch and the English command list name the same commands, in the same order
+# every command list (nl, en, de, fr, da, es) names the same commands, in the same order
 import re as _re
 _root = _pl.Path(__file__).resolve().parent.parent
 _cmds = lambda t: [c.split()[0] for c in _re.findall(r"^\| `([^`]+)`", t, _re.M)]   # "f1 stand" / "f1 standings" = f1
-_nl, _en = _cmds((_root / "COMMANDS.md").read_text()), _cmds((_root / "COMMANDS.en.md").read_text())
-check(_nl and _nl == _en, f"COMMANDS.md en COMMANDS.en.md noemen dezelfde commando's ({len(_nl)} / {len(_en)}; verschil: {sorted(set(_nl) ^ set(_en))})")
+_nl = _cmds((_root / "COMMANDS.md").read_text(encoding="utf-8"))
+for _lang in ("en", "de", "fr", "da", "es"):
+    _other = _cmds((_root / f"COMMANDS.{_lang}.md").read_text(encoding="utf-8"))
+    check(_nl and _nl == _other, f"COMMANDS.md en COMMANDS.{_lang}.md noemen dezelfde commando's ({len(_nl)} / {len(_other)}; verschil: {sorted(set(_nl) ^ set(_other))})")
+# every README and command list links to all six languages
+for _name in ("README", "COMMANDS"):
+    for _f in sorted(_root.glob(f"{_name}*.md")):
+        _t = _f.read_text(encoding="utf-8")
+        _want = [f"{_name}.md", f"{_name}.en.md" if _name == "COMMANDS" else f"{_name}.nl.md"] + [f"{_name}.{l}.md" for l in ("de", "fr", "da", "es")]
+        check(all(f"({w})" in _t for w in _want), f"{_f.name} linkt naar alle zes talen")
 
 print(f"\n{len(fails)} fouten")
 sys.exit(1 if fails else 0)

@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/vipje/Meshcore-bot-for-Home-Assistant/actions/workflows/tests.yml/badge.svg)](https://github.com/vipje/Meshcore-bot-for-Home-Assistant/actions/workflows/tests.yml)
 
-*[English](README.md)*
+*[English](README.md) · [Nederlands](README.nl.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Dansk](README.da.md) · [Español](README.es.md)*
 
 > **Gebaseerd op [agessaman/meshcore-bot](https://github.com/agessaman/meshcore-bot)** van Adam Gessaman en anderen (MIT).
 > Deze repository maakt daar Home Assistant add-ons van en voegt er eigen commando's, spellen en een Home Assistant-laag
@@ -111,7 +111,7 @@ van je bot, sleutels, kanalen, het adres van je radio, je locatie of iets van de
 
 ## Commando's
 
-De volledige lijst met alle commando's en wat ze doen staat in **[COMMANDS.md](COMMANDS.md)**. Op de mesh kun je ook
+De volledige lijst met alle commando's en wat ze doen staat in **[COMMANDS.md](COMMANDS.md)** (ook in het [English](COMMANDS.en.md), [Deutsch](COMMANDS.de.md), [Français](COMMANDS.fr.md), [Dansk](COMMANDS.da.md) en [Español](COMMANDS.es.md)). Op de mesh kun je ook
 `help` typen: de bot stuurt dan de link naar die lijst, en `help <commando>` geeft uitleg over één commando.
 
 De plaatsaanduidingen voor het `test`-antwoord en keyword-antwoorden (`{sender}`, `{snr}`, `{hops_label}`, ...) staan in
@@ -123,7 +123,7 @@ Dit project bouwt voort op het werk van anderen:
 
 - **[agessaman/meshcore-bot](https://github.com/agessaman/meshcore-bot)** van Adam Gessaman en anderen (MIT): de bot zelf,
   met zijn commando's, dashboard en alle instellingen (`config.ini.example`). Deze add-on gebruikt een vaste versie
-  (v1.1.0) en past die bij het bouwen aan met kleine, gedocumenteerde patches (`meshcore-bot/local_patches/`). Vragen over
+  (v1.3.0) en past die bij het bouwen aan met kleine, gedocumenteerde patches (`meshcore-bot/local_patches/`). Vragen over
   de bot zelf horen daar; vragen over deze add-ons hier.
 - **[MeshCore](https://github.com/meshcore-dev/MeshCore)**: de firmware en het protocol van het mesh-netwerk, en de
   Python-bibliotheken [meshcore_py](https://github.com/meshcore-dev/meshcore_py) en
@@ -133,6 +133,7 @@ Dit project bouwt voort op het werk van anderen:
 - **Open data** voor de extra commando's: RDW (kentekens), NDW (files en wegwerk), OVapi (openbaar vervoer), KNMI
   (weerwaarschuwingen, aardbevingen), Rijkswaterstaat (waterstand), CBS (brandstofprijzen), EnergyZero (stroomprijs),
   Buienradar (regen), OpenStreetMap / Overpass (AED's, laadpalen), Safecast (straling), Nager.Date (feestdagen),
-  Open Trivia DB (quiz) en Storingradar (storingen).
+  Open Trivia DB (quiz), Storingradar (storingen) en ESPN (sport).
+- **Spaanse vertaling** door Watanakas.
 
 Licentie: MIT, zie [LICENSE](LICENSE). De oorspronkelijke bot valt onder zijn eigen MIT-licentie.

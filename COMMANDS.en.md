@@ -1,6 +1,6 @@
 # Commands of the MeshCore bot
 
-*[Nederlands](COMMANDS.md)*
+*[Nederlands](COMMANDS.md) · [English](COMMANDS.en.md) · [Deutsch](COMMANDS.de.md) · [Français](COMMANDS.fr.md) · [Dansk](COMMANDS.da.md) · [Español](COMMANDS.es.md)*
 
 This is how the **Vip|HA|🤖** bot uses them; your own bot works the same, with the channels you set yourself.
 
