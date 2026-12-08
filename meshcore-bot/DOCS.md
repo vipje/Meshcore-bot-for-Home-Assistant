@@ -768,7 +768,7 @@ Inside the add-on, in its own data folder (`/data/config.ini` in the container),
   on the card does not last. Remove it there to manage it on the card.
 - To copy the file (and the database) out, or to move the bot to another Home Assistant: see *Moving the bot* below.
 
-**Translations** are built into the add-on (English, Dutch, German, French and Danish for everything this add-on adds; Danish also covers the bot's own texts, except the long joke lists). Pick the
+**Translations** are built into the add-on (English, Dutch, German, French, Danish and Spanish for everything this add-on adds; Danish also covers the bot's own texts, except the long joke lists; Spanish by Watanakas, the dashboard itself is still English in Spanish). Pick the
 language with *Bot > Language of the replies*. Want another language? A pull request with a translated
 `meshcore-bot/local_shared/local_translations/xx.json` is very welcome.
 

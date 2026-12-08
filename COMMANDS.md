@@ -4,7 +4,7 @@
 
 Zo gebruikt de **Vip|HA|🤖**-bot ze; een eigen bot werkt hetzelfde, met de kanalen die je zelf instelt.
 
-De bot antwoordt in de taal waarin je schrijft: Nederlands, Engels, Duits, Frans of Deens.
+De bot antwoordt in de taal waarin je schrijft: Nederlands, Engels, Duits, Frans, Deens of Spaans.
 
 **Zo gebruik je ze:** typ het commando in `#bot` of `#test`, of stuur het als DM naar de bot. In Publiek (kanaal 0) reageert de bot niet op commando's. Meer uitleg over één commando: `help <commando>`, bijvoorbeeld `help dx`.
 
@@ -20,6 +20,7 @@ Tekens: **DM** = alleen via een DM · **#f1** = in het kanaal #f1 of via DM · �
 - [Handig (Nederland en België)](#handig-nederland-en-belgië)
 - [Weer, zon en ruimte](#weer-zon-en-ruimte)
 - [Leuk](#leuk)
+- [Sport](#sport)
 - [Beheer](#beheer)
 
 ## Basis en hulp
@@ -216,6 +217,15 @@ volgende sessie begint, bijvoorbeeld "Over 2:15 uur begint de kwalificatie".
 | `morse` | `morse SOS` | Tekst naar morse en terug. |
 | `sudo`<br><sub>ook: ls -la, rm -rf, ...</sub> | `sudo make coffee` | Doet alsof je een schurkencomputer hackt. |
 | `catfact`<br><sub>ook: cat, meow</sub> | `catfact` | Kattenfeitje (verborgen commando). 🌐 |
+
+## Sport
+
+Uitslagen, programma en standen: voetbal (Nederland, Europa, UEFA en FIFA), Amerikaanse sport (NFL, NBA, MLB, NHL, MLS, ...)
+en NCAA. Elk commando heeft een woord in elke taal. Standaardteams, een team per kanaal en welke competities de bot kent
+staan op de kaart *uitslag*. Gegevens van ESPN.
+
+| Commando | Voorbeeld | Wat het doet |
+|---|---|---|
 | `sports`<br><sub>ook: score, scores</sub> | `sports ajax` | Sportuitslagen en programma. 🌐 |
 | `uitslag`<br><sub>ook: result, results, ergebnis, resultat, resultado</sub> | `uitslag psv`, `uitslag eredivisie` | Laatste uitslag of live stand van een team of competitie: voetbal (NL, Europa, UEFA), Amerikaanse sport en NCAA. Zonder iets erachter: de teams op de kaart *uitslag*; daar zet je ook groepen competities aan of uit. 🌐 |
 | `programma`<br><sub>ook: fixtures, spielplan, calendrier, kampe, calendario</sub> | `programma psv` | Komende wedstrijden van een team (alle competities) of de volgende speelronde van een competitie. 🌐 |

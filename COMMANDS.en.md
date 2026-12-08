@@ -4,7 +4,7 @@
 
 This is how the **Vip|HA|🤖** bot uses them; your own bot works the same, with the channels you set yourself.
 
-The bot answers in the language you write in: Dutch, English, German, French or Danish. The command words themselves stay the
+The bot answers in the language you write in: Dutch, English, German, French, Danish or Spanish. The command words themselves stay the
 same in every language (many are Dutch, such as `pad`, `buien` or `herinner`).
 
 **How to use them:** type the command in `#bot` or `#test`, or send it to the bot as a DM. In the public channel
@@ -22,6 +22,7 @@ Signs: **DM** = direct message only · **#f1** = in the #f1 channel or by DM · 
 - [Useful (Netherlands and Belgium)](#useful-netherlands-and-belgium)
 - [Weather, sun and space](#weather-sun-and-space)
 - [Fun](#fun)
+- [Sport](#sport)
 - [Admin](#admin)
 
 ## Basics and help
@@ -218,6 +219,15 @@ session starts, for example "The qualifying starts in 2:15 h".
 | `morse` | `morse SOS` | Text to Morse code and back. |
 | `sudo`<br><sub>also: ls -la, rm -rf, ...</sub> | `sudo make coffee` | Pretends you are hacking a villain's computer. |
 | `catfact`<br><sub>also: cat, meow</sub> | `catfact` | A cat fact (hidden command). 🌐 |
+
+## Sport
+
+Results, fixtures and standings: football (Netherlands, Europe, UEFA and FIFA), US sports (NFL, NBA, MLB, NHL, MLS, ...)
+and NCAA. Each command has a word in every language. Default teams, a team per channel and which competitions the bot
+knows are on the *uitslag* card. Data from ESPN.
+
+| Command | Example | What it does |
+|---|---|---|
 | `sports`<br><sub>also: score, scores</sub> | `sports ajax` | Sports results and fixtures. 🌐 |
 | `uitslag`<br><sub>also: result, results, ergebnis, resultat, resultado</sub> | `result psv`, `result nfl` | Latest result or live score of a team or competition: football (NL, Europe, UEFA), US sports and NCAA. Without anything after it: the teams on the *uitslag* card, where you also switch groups of competitions on or off. 🌐 |
 | `programma`<br><sub>also: fixtures, spielplan, calendrier, kampe, calendario</sub> | `fixtures psv` | Next matches of a team (every competition) or the next round of a competition. 🌐 |
