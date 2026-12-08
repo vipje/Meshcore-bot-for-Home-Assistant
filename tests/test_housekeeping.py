@@ -242,5 +242,19 @@ for _f in _docs + [_root / n for n in ("COMMANDS.md", "COMMANDS.en.md", "INSTALL
             _bad.append(f"{_f.relative_to(_root)} -> {_u}")
 check(not _bad, f"alle links in de documentatie kloppen ({_bad[:6]})")
 
+# the dashboard texts are offered to translators in parts (translate/dashboard-*.json, linked from the issue form):
+# together they hold every text of ui_i18n.json exactly once, with an empty translation
+import json as _json
+_ui = _json.loads((_root / "meshcore-bot/local_shared/local_data/ui_i18n.json").read_text(encoding="utf-8"))
+_want = set().union(*[set(v) for v in _ui.values()])
+_seen = []
+_parts = sorted((_root / "translate").glob("dashboard-*.json"))
+for _f in _parts:
+    _m = _json.loads(_f.read_text(encoding="utf-8"))
+    check(all(v == "" for v in _m.values()), f"translate/{_f.name}: vertalingen leeg")
+    _seen += list(_m)
+check(len(_parts) == 7 and len(_seen) == len(set(_seen)) and set(_seen) == _want,
+      f"translate/: alle dashboardteksten precies een keer ({len(_parts)} delen; ontbreekt {sorted(_want - set(_seen))[:5]}; over {sorted(set(_seen) - _want)[:5]})")
+
 print(f"\n{len(fails)} fouten")
 sys.exit(1 if fails else 0)

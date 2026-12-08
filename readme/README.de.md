@@ -138,6 +138,6 @@ Dieses Projekt baut auf der Arbeit anderer auf:
   Verkehr), KNMI (Wetterwarnungen, Erdbeben), Rijkswaterstaat (Wasserstände), CBS (Kraftstoffpreise), EnergyZero
   (Strompreis), Buienradar (Regen), OpenStreetMap / Overpass (AEDs, Ladestationen), Safecast (Strahlung), Nager.Date
   (Feiertage), Open Trivia DB (Quiz), Storingradar (Störungen) und ESPN (Sport).
-- **Spanische Übersetzung** von Watanakas.
+- **Spanische Übersetzung** von [Watanakas](https://github.com/Watanakas).
 
 Lizenz: MIT, siehe [LICENSE](../LICENSE). Der ursprüngliche Bot hat seine eigene MIT-Lizenz.

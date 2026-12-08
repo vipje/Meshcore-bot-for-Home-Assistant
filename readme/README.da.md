@@ -137,6 +137,6 @@ Dette projekt bygger på andres arbejde:
   KNMI (vejrvarsler, jordskælv), Rijkswaterstaat (vandstande), CBS (brændstofpriser), EnergyZero (elpris), Buienradar
   (regn), OpenStreetMap / Overpass (hjertestartere, ladestandere), Safecast (stråling), Nager.Date (helligdage), Open
   Trivia DB (quiz), Storingradar (driftsforstyrrelser) og ESPN (sport).
-- **Spansk oversættelse** af Watanakas.
+- **Spansk oversættelse** af [Watanakas](https://github.com/Watanakas).
 
 Licens: MIT, se [LICENSE](../LICENSE). Den oprindelige bot har sin egen MIT-licens.

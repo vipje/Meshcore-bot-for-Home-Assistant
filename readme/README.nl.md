@@ -134,6 +134,6 @@ Dit project bouwt voort op het werk van anderen:
   (weerwaarschuwingen, aardbevingen), Rijkswaterstaat (waterstand), CBS (brandstofprijzen), EnergyZero (stroomprijs),
   Buienradar (regen), OpenStreetMap / Overpass (AED's, laadpalen), Safecast (straling), Nager.Date (feestdagen),
   Open Trivia DB (quiz), Storingradar (storingen) en ESPN (sport).
-- **Spaanse vertaling** door Watanakas.
+- **Spaanse vertaling** door [Watanakas](https://github.com/Watanakas).
 
 Licentie: MIT, zie [LICENSE](../LICENSE). De oorspronkelijke bot valt onder zijn eigen MIT-licentie.

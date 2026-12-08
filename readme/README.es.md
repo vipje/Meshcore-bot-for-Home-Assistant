@@ -139,6 +139,6 @@ Este proyecto se apoya en el trabajo de otros:
   (avisos meteorológicos, terremotos), Rijkswaterstaat (niveles de agua), CBS (precios del combustible), EnergyZero
   (precio de la electricidad), Buienradar (lluvia), OpenStreetMap / Overpass (desfibriladores, puntos de carga), Safecast
   (radiación), Nager.Date (festivos), Open Trivia DB (quiz), Storingradar (averías) y ESPN (deporte).
-- **Traducción al español** de Watanakas.
+- **Traducción al español** de [Watanakas](https://github.com/Watanakas).
 
 Licencia: MIT, ver [LICENSE](../LICENSE). El bot original tiene su propia licencia MIT.

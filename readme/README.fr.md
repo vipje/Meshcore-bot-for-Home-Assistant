@@ -140,6 +140,6 @@ Ce projet s'appuie sur le travail d'autres :
   commun), KNMI (alertes météo, séismes), Rijkswaterstaat (niveaux d'eau), CBS (prix des carburants), EnergyZero (prix
   de l'électricité), Buienradar (pluie), OpenStreetMap / Overpass (DAE, bornes de recharge), Safecast (radiation),
   Nager.Date (jours fériés), Open Trivia DB (quiz), Storingradar (pannes) et ESPN (sport).
-- **Traduction espagnole** par Watanakas.
+- **Traduction espagnole** par [Watanakas](https://github.com/Watanakas).
 
 Licence : MIT, voir [LICENSE](../LICENSE). Le bot d'origine a sa propre licence MIT.
