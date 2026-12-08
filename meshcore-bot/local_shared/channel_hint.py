@@ -69,6 +69,9 @@ DEFAULT_TEXTS = {
     "da": ("Vi hjælper dig gerne i {channels} || Til kommandoer og tests er du velkommen i {channels} || "
            "Her svarer jeg ikke på kommandoer, i {channels} gør jeg! || Tip: prøv det i {channels}, der hjælper jeg gerne",
            "Den kommando virker ikke her. Vi hjælper dig gerne i: {channels}"),
+    "es": ("Te ayudamos con gusto en {channels} || Para comandos y pruebas eres bienvenido en {channels} || "
+           "Aquí no respondo a comandos, ¡en {channels} sí! || Consejo: pruébalo en {channels}, allí te ayudo con gusto",
+           "Ese comando no funciona aquí. Te ayudamos con gusto en: {channels}"),
 }
 DEFAULT_MESSAGE, DEFAULT_RESTRICTED = DEFAULT_TEXTS["nl"]   # kept for code that imports them
 VARIANT_SEPARATOR = "||"   # several texts in one field: the bot picks one at random, not the same one twice in a row
@@ -80,6 +83,7 @@ PHRASES = {
     "de": {"or": "oder", "dm_only": "Dieser Befehl funktioniert hier nicht (nur per DM).", "any_channel": "einem der Befehlskanäle"},
     "fr": {"or": "ou", "dm_only": "Cette commande ne marche pas ici (DM seulement).", "any_channel": "l'un des canaux de commandes"},
     "da": {"or": "eller", "dm_only": "Den kommando virker ikke her (kun via DM).", "any_channel": "en af kommandokanalerne"},
+    "es": {"or": "o", "dm_only": "Ese comando no funciona aquí (solo por DM).", "any_channel": "uno de los canales de comandos"},
 }
 
 

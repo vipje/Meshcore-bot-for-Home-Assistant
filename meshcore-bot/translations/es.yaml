@@ -1,0 +1,143 @@
+configuration:
+  connection:
+    name: Conexión
+    description: Cómo se comunica el bot con tu radio MeshCore. Normalmente a través del complemento MeshCore Proxy (tcp, localhost, puerto 5010).
+    fields:
+      type:
+        name: Tipo de conexión
+        description: "tcp = a través del complemento MeshCore Proxy (recomendado, permite que otros complementos compartan la radio). serial = el bot abre directamente la radio USB. ble = Bluetooth."
+      tcp_host:
+        name: Host TCP
+        description: Host donde se ejecuta el proxy. Déjalo en localhost para el complemento MeshCore Proxy.
+      tcp_port:
+        name: Puerto TCP
+        description: Puerto del proxy (por defecto 5010 en MeshCore Proxy).
+      serial_port:
+        name: Puerto serie
+        description: Solo para el tipo de conexión serial, por ejemplo /dev/ttyACM0 o una ruta /dev/serial/by-id/...
+      ble_device_name:
+        name: Nombre del dispositivo Bluetooth
+        description: Solo para el tipo de conexión ble.
+  bot:
+    name: Bot
+    description: Identidad y comportamiento general del bot.
+    fields:
+      name:
+        name: Nombre del bot
+        description: "Nombre que usa el bot en la malla. NO añadas un emoji de robot tú mismo: |🤖 se añade siempre automáticamente al final para que todos vean que es un bot. Escribe MeshCore y el bot se llamará MeshCore|🤖. Si añades un emoji tú mismo se eliminará primero, para que nunca salga 🤖|🤖. También es el nombre con el que te mencionan como @[nombre]."
+      channels:
+        name: Canales a escuchar
+        description: Nombres de los canales en los que responde el bot, uno por línea, exactamente como se llaman en tu radio (por ejemplo test o #bot).
+      respond_to_dms:
+        name: Responder mensajes directos
+        description: Responder también a mensajes directos (y a mensajes de un servidor de sala en el que el bot haya iniciado sesión).
+      admin_pubkeys:
+        name: Claves públicas de administrador
+        description: "Claves públicas de 64 caracteres que pueden usar comandos de administrador (reload, advert, announce, ...). Solo se aceptan en mensajes directos reales. Cualquiera que pueda escribir en un servidor de sala listado aquí se convierte en administrador, así que añade la clave de una sala solo si eres el único con acceso a ella."
+      tx_delay_seconds:
+        name: Retardo entre partes de mensaje
+        description: Segundos entre las partes de una respuesta larga dividida en varios mensajes. Un valor más alto da más respiro a la malla pero hace más lentas las respuestas largas.
+      advert_hours:
+        name: Anuncio cada (horas)
+        description: "Como un repetidor: el bot envía un anuncio flood cada estas horas para que quienes están más lejos lo mantengan en sus contactos y lo vean en el mapa. 0 = desactivado, de lo contrario mínimo 3. 12 es lo habitual en repetidores. El contador continúa tras reiniciar."
+      startup_advert:
+        name: Anuncio al iniciar
+        description: "Un anuncio cuando el bot arranca: zero-hop (solo los vecinos directos, casi no consume tiempo en el aire), flood (toda la malla; no recomendado si reinicias con frecuencia) u off (desactivado)."
+      rate_limit_seconds:
+        name: Tiempo mínimo entre respuestas
+        description: El bot responde como máximo una vez cada estos segundos en total (un segundo comando dentro de ese tiempo no recibe respuesta). El proyecto original usa 10, este complemento 4. Un valor más bajo ocupa más tiempo en el aire en la malla.
+      language:
+        name: Idioma de las respuestas
+        description: "El idioma de las respuestas del bot: en (inglés), nl (neerlandés), de (alemán), fr (francés), da (danés) o es (español). Cubre los textos propios del bot y cada comando extra de este complemento, incluidos help y helpall. Las instalaciones nuevas empiezan en inglés. Con AutoLanguage activado (página Plugins), quien escriba en otro de estos idiomas recibirá la respuesta en ese idioma."
+      log_level:
+        name: Nivel de registro (Log)
+        description: Usa DEBUG cuando algo se descarte en silencio y necesites ver por qué.
+      timezone:
+        name: Zona horaria
+        description: Nombre de la zona horaria como Europe/Madrid, usada para mensajes programados, modo nocturno, juegos y horas de silencio. Vacío = la zona horaria de Home Assistant (Ajustes > Sistema > General).
+      latitude:
+        name: Latitud del bot
+        description: "Dónde está el bot, por ejemplo 41.48 (con dos decimales basta). Usada por airplanes, wx, rain, sun, las distancias en test y el mapa del panel. Déjalo vacío (junto con la longitud) para usar la ubicación de casa de Home Assistant (Ajustes > Sistema > General). Solo se envía a los servicios meteorológicos y de vuelos que consultan esos comandos."
+      longitude:
+        name: Longitud del bot
+        description: Por ejemplo 2.18. Solo se usa junto con la latitud anterior.
+      command_prefix:
+        name: Prefijo de comandos
+        description: "Carácter(es) opcional(es) delante de los comandos, por ejemplo / para que funcione /test. Varios separados por comas (/, !). Vacío = sin prefijo (el clásico ! siempre funciona)."
+      require_command_prefix:
+        name: Exigir el prefijo
+        description: "Desactivado (por defecto): funcionan tanto /test como test. Activado: solo se responde a comandos que lleven el prefijo."
+  weather:
+    name: Tiempo y unidades
+    description: Usado por wx, gwx, rain, aqi y otros comandos meteorológicos.
+    fields:
+      default_country:
+        name: País por defecto
+        description: Código de país de dos letras usado cuando alguien no indica ninguno (ES, NL, BE, DE, US, ...).
+      provider:
+        name: Proveedor meteorológico
+        description: openmeteo funciona en todo el mundo. noaa es solo para EE. UU. pero incluye alertas.
+      temperature_unit:
+        name: Unidad de temperatura
+        description: celsius o fahrenheit.
+      wind_speed_unit:
+        name: Unidad de velocidad del viento
+        description: kmh o mph.
+      precipitation_unit:
+        name: Unidad de precipitación
+        description: mm o inch.
+  webviewer:
+    name: Visor web
+    description: El panel de control del bot (contactos, paquetes, radio, estadísticas). Se abre con el botón Abrir interfaz web.
+    fields:
+      enabled:
+        name: Activar visor web
+        description: Sirve el panel en el puerto indicado abajo en todas las interfaces de red.
+      port:
+        name: Puerto
+        description: Puerto del panel. El botón Abrir interfaz web siempre apunta al 8081.
+      lan_access:
+        name: Accesible desde la red local
+        description: "Déjalo activado para abrir también el panel en el puerto del visor desde cualquier dispositivo de tu red; para eso hace falta una contraseña (sin ella el puerto lo rechaza todo). Desactívalo cuando la barra lateral funcione: el puerto queda cerrado a la red y el panel solo se abre desde Home Assistant (barra lateral). Entonces la contraseña ya no hace falta."
+      password:
+        name: Contraseña
+        description: Recomendada. Si se deja vacía, cualquiera en tu red podrá abrir el panel.
+  contacts:
+    name: Contactos y mapa
+    description: Cómo gestiona el bot la lista de contactos de la radio y cómo se protegen los datos del mapa del panel.
+    fields:
+      mode:
+        name: Gestión de contactos
+        description: "device = la radio añade contactos por sí misma y sobrescribe el más antiguo que no sea favorito (recomendado). bot = el bot añade los contactos. false = totalmente manual."
+      protect_starred:
+        name: Nunca eliminar contactos destacados
+        description: Los contactos que marques con estrella en el panel web del bot nunca son eliminados de la radio por el bot y reciben la marca de favorito en la radio para que su firmware también los conserve. Los contactos eliminados permanecen igualmente en el mapa del panel.
+      keep_radio_favourites:
+        name: Conservar favoritos marcados en la app MeshCore
+        description: Por defecto el bot borra la marca de favorito de todo contacto que no esté en su propia lista protegida unos 3 minutos después de cada arranque. Déjalo activado para conservar las estrellas que marcaste en la app.
+  commands:
+    name: Comandos
+    description: Activa o desactiva comandos sin tener un interruptor por cada comando.
+    fields:
+      enable:
+        name: Comandos extra a activar
+        description: "Comandos desactivados por defecto: airplanes, worldcup. Un nombre por entrada."
+      disable:
+        name: Comandos a desactivar
+        description: "Nombres de comandos a desactivar, por ejemplo dadjoke, quiz, hangman. El bot avisará a los usuarios de que el comando está desactivado. No todos los comandos lo admiten; consulta la documentación."
+      feeds_enabled:
+        name: Activar canales RSS/API
+        description: Necesario para que el comando feed subscribe obtenga y publique contenido.
+      feed_max_item_age_minutes:
+        name: Ignorar elementos de feed más antiguos que (minutos)
+        description: Evita que un feed nuevo inunde un canal con todo su historial atrasado.
+  advanced:
+    name: Avanzado
+    description: Para todo aquello que no tiene una opción propia.
+    fields:
+      keywords:
+        name: Respuestas por palabra clave
+        description: 'Una respuesta por entrada como palabra_clave = "texto de respuesta". Admite marcadores como {sender}, {connection_info} y {timestamp}; la lista completa está en PLACEHOLDERS.en.md en GitHub (enlace en la pestaña Documentación).'
+      extra_config:
+        name: Líneas de configuración extra
+        description: "Una sobrescritura por entrada como Seccion.clave = valor (por ejemplo Sports_Command.enabled = true). Se aplica al final, por lo que prevalece sobre cualquier otra opción. Consulta config.ini.example en el proyecto meshcore-bot para ver todos los ajustes."

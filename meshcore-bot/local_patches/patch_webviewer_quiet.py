@@ -52,21 +52,21 @@ patch(
 for event, flag in (("'command_data', command_data", "subscribed_commands"), ("'packet_data', packet_data", "subscribed_packets"),
                     ("'mesh_node_added', node_data", "subscribed_mesh"), ("'message_data', msg_data", "subscribed_messages")):
     patch(
-        "modules/web_viewer/app.py",
+        "modules/web_viewer/live_stream.py",   # v1.3.0: the live events moved out of app.py
         f"""                self.socketio.emit({event}, room=None)""",
         f"""                for _sid in subscribed_clients:   # (add-on) only the pages that subscribed, not every open page
                     self.socketio.emit({event}, to=_sid)""",
     )
 
 patch(
-    "modules/web_viewer/app.py",
+    "modules/web_viewer/live_stream.py",   # v1.3.0: the live events moved out of app.py
     """                self.socketio.emit(event_type, edge_data, room=None)""",
     """                for _sid in subscribed_clients:   # (add-on) only the pages that subscribed
                     self.socketio.emit(event_type, edge_data, to=_sid)""",
 )
 
 patch(
-    "modules/web_viewer/app.py",
+    "modules/web_viewer/live_stream.py",   # v1.3.0: the live events moved out of app.py
     """                self.socketio.emit(
                     'log_line', {'line': _strip_ansi_codes(line.rstrip())}, room=None
                 )""",

@@ -135,29 +135,29 @@ patch(
     "modules/web_viewer/templates/base.html",
     """                            <li><hr class="dropdown-divider"></li>
                             <li>
-                                <a class="dropdown-item {{ 'active' if request.path == '/config' }}" href="/config">""",
+                                <a class="dropdown-item {{ 'active' if request.path == '/config' }}" href="{{ url_for('config_page') }}">""",
     """                            <li>
-                                <a class="dropdown-item {{ 'active' if request.path == '/setup' }}" href="/setup">
+                                <a class="dropdown-item {{ 'active' if request.path == '/setup' }}" href="{{ request.script_root }}/setup">
                                     <i class="fas fa-wand-magic-sparkles fa-fw me-2"></i>Setup
                                 </a>
                             </li>
                             <li><hr class="dropdown-divider"></li>
                             <li>
-                                <a class="dropdown-item {{ 'active' if request.path == '/config' }}" href="/config">""",
+                                <a class="dropdown-item {{ 'active' if request.path == '/config' }}" href="{{ url_for('config_page') }}">""",
 )
 
 patch(
     "modules/web_viewer/templates/base.html",
-    """    <!-- Main Content -->
-    <div class="container-fluid mt-4">
+    """    <!-- Main Content. tabindex lets the skip link move focus here, not just scroll. -->
+    <main id="main-content" class="container-fluid mt-4" tabindex="-1">
         {% block content %}{% endblock %}""",
-    """    <!-- Main Content -->
-    <div class="container-fluid mt-4">
+    """    <!-- Main Content. tabindex lets the skip link move focus here, not just scroll. -->
+    <main id="main-content" class="container-fluid mt-4" tabindex="-1">
         {% if setup_pending and request.path != '/setup' %}
         <div class="alert alert-info d-flex flex-wrap align-items-center gap-2" role="status">
             <i class="fas fa-wand-magic-sparkles"></i>
             <span class="me-auto">New here? The setup takes two minutes: channels, which commands, and a few extras.</span>
-            <a class="btn btn-sm btn-primary" href="/setup">Start the setup</a>
+            <a class="btn btn-sm btn-primary" href="{{ request.script_root }}/setup">Start the setup</a>
         </div>
         {% endif %}
         {% block content %}{% endblock %}""",

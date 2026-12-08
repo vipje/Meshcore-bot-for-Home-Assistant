@@ -29,16 +29,15 @@ def patch(path: str, old: str, new: str) -> None:
 
 patch(
     "modules/commands/airplanes_command.py",
-    """            lat = self.bot.config.getfloat('Bot', 'bot_latitude', fallback=None)
-            lon = self.bot.config.getfloat('Bot', 'bot_longitude', fallback=None)
+    """        return get_bot_lat_lon(self.bot, self.logger)
 """,
-    """            lat = self.bot.config.getfloat('Bot', 'bot_latitude', fallback=None)
-            lon = self.bot.config.getfloat('Bot', 'bot_longitude', fallback=None)
-            if lat is None or lon is None:
-                # (add-on) no fixed position: the position the radio itself advertises
-                info = getattr(getattr(self.bot, 'meshcore', None), 'self_info', None) or {}
-                a_lat, a_lon = info.get('adv_lat'), info.get('adv_lon')
-                if a_lat not in (None, 0, 0.0) and a_lon not in (None, 0, 0.0):
-                    lat, lon = float(a_lat), float(a_lon)
+    """        found = get_bot_lat_lon(self.bot, self.logger)
+        if found is None:
+            # (add-on) no fixed position: the position the radio itself advertises
+            info = getattr(getattr(self.bot, 'meshcore', None), 'self_info', None) or {}
+            a_lat, a_lon = info.get('adv_lat'), info.get('adv_lon')
+            if a_lat not in (None, 0, 0.0) and a_lon not in (None, 0, 0.0):
+                found = (float(a_lat), float(a_lon))
+        return found
 """,
 )

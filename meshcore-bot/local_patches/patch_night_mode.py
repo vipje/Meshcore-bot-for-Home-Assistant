@@ -34,13 +34,13 @@ def patch(path: str, old: str, new: str) -> None:
 
 patch(
     "modules/scheduler.py",
-    '''        """Send a scheduled message (async implementation)"""
+    '''        """Send a scheduled message (async implementation); True when it went out."""
 ''',
-    '''        """Send a scheduled message (async implementation)"""
+    '''        """Send a scheduled message (async implementation); True when it went out."""
         from modules.night_mode import quiet as _night_quiet
         if _night_quiet(self.bot, "scheduled"):
             self.logger.info("Nachtstand: gepland bericht voor %s overgeslagen", channel)
-            return
+            return False   # nothing sent: inconclusive for the radio-offline check, not a failure
 ''',
 )
 

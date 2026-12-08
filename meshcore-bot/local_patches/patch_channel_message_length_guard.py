@@ -1,25 +1,22 @@
 #!/usr/bin/env python3
-"""Adds an auto-split length guard to send_channel_message, mirroring the one
-send_dm already has.
+"""Hooks the LongReplies card into upstream's channel length guard.
 
 Runs once during the Docker build, right after `git clone` (see
 patch_webviewer.py for the shared rationale/mechanics).
 
-send_dm has a "Central DM length guard" that auto-splits oversized content
-into chunks via split_text_into_utf8_chunks(). send_channel_message had no
-equivalent: content longer than the radio's actual packet budget was handed
-straight to meshcore.commands.send_chan_msg() with no check, and got cut off
-somewhere below that call (in the meshcore library or firmware) with no
-indication - silently, mid-word, no ellipsis. A long 'stem <question>' poll
-was the first place this showed up, but the fix belongs here rather than in
-poll_command.py (or any other single command) since every command's channel
-replies go through this one function - fixing it here covers all of them at
-once, including any added later, without each one needing its own length
-check.
+Up to upstream v1.1.0 send_channel_message had no length guard: content longer
+than the radio's packet budget was cut off silently, mid-word. This patch added
+one. Since v1.3.0 upstream has its own guard: it splits to
+channel_body_budget() (bot name and flood scope counted) and tags each part
+" (i/n)". This patch now only decides how the split is made:
 
-What happens to a too-long message (split, leave parts out, at most N parts)
-is decided by modules/long_replies.py (card LongReplies, off = split and send
-everything).
+- LongReplies card off (or off for channels): upstream's numbered split, as is.
+  modules/long_replies.py still logs its one line about the too-long reply, so
+  the Problems page keeps counting them per command.
+- LongReplies card on for channels: modules/long_replies.py shapes the reply
+  (leave parts out first, split at a separator, at most N parts with a mark),
+  without upstream's " (i/n)" tags, since a cut-off reply would otherwise say
+  "(1/3)" while only one part goes out.
 """
 import pathlib
 import sys
@@ -42,61 +39,32 @@ def patch(path: str, old: str, new: str) -> None:
 
 patch(
     "modules/command_manager.py",
-    """        if not self.bot.connected or not self.bot.meshcore:
-            return False
+    """                chunks = self.split_text_into_numbered_utf8_chunks(content, budget)
+""",
+    """                # (add-on) LongReplies card (modules/long_replies.py): on = leave parts out, split at a
+                # separator, at most N parts; off = upstream's numbered split. Logs one line either way.
+                from .long_replies import settings as _long_replies_settings, shape as _long_replies_shape
+                _lr = _long_replies_settings(self.bot.config)
+                if _lr["enabled"] and _lr["channel"]:
+                    _split = self.split_text_into_utf8_chunks
+                else:
+                    def _split(text, max_bytes, *_ignored):
+                        return self.split_text_into_numbered_utf8_chunks(text, max_bytes)
+                chunks = _long_replies_shape(self.bot, content, budget, "channel", _split, self.logger)
+""",
+)
 
-        if self.bot.is_radio_zombie:
-            self.bot.logger.warning("send_channel_message suppressed — radio is in zombie state; power cycle required")
-            return False
-        if self.bot.is_radio_offline:
-            self.bot.logger.warning(
-                "send_channel_message suppressed — radio is offline (repeated send timeouts)"
-            )
-            return False""",
-    """        if not self.bot.connected or not self.bot.meshcore:
-            return False
-
-        # Length guard, mirroring send_dm's own "Central DM length guard":
-        # auto-split oversized content instead of handing it straight to
-        # meshcore.commands.send_chan_msg() below, which silently truncates
-        # (mid-word, no ellipsis) rather than erroring. 160 total minus the
-        # "<botname>: " prefix the firmware adds, matching BaseCommand.
-        # get_max_message_length()'s own channel-message formula.
-        bot_name = self.bot.config.get('Bot', 'bot_name', fallback='Bot')
-        channel_max_bytes = max(130, 160 - len(bot_name.encode('utf-8')) - 2)
-        content_bytes = len(content.encode('utf-8'))
-        if content_bytes > channel_max_bytes:
-            # LongReplies card (modules/long_replies.py): optionally leave parts out or limit the number of
-            # parts, and log one line about every too-long reply (card on or off).
-            from .long_replies import shape as _long_replies_shape
-            chunks = _long_replies_shape(self.bot, content, channel_max_bytes, "channel",
-                                         self.split_text_into_utf8_chunks, self.logger)
-            rate_limit_seconds = self.bot.config.getfloat('Bot', 'bot_tx_rate_limit_seconds', fallback=1.0)
-            sleep_time = max(rate_limit_seconds + 0.5, 1.0)
-            for i, chunk in enumerate(chunks):
-                if i > 0:
-                    await self.bot.bot_tx_rate_limiter.wait_for_tx()
-                    await asyncio.sleep(sleep_time)
-                if not await self.send_channel_message(
-                    channel, chunk,
-                    command_id=command_id,
-                    skip_user_rate_limit=skip_user_rate_limit if i == 0 else True,
-                    rate_limit_key=rate_limit_key if i == 0 else None,
-                    scope=scope,
-                    timestamp=timestamp,
-                ):
-                    self.logger.warning(
-                        "Auto-split channel message failed at chunk %d of %d", i + 1, len(chunks)
-                    )
-                    return False
-            return True
-
-        if self.bot.is_radio_zombie:
-            self.bot.logger.warning("send_channel_message suppressed — radio is in zombie state; power cycle required")
-            return False
-        if self.bot.is_radio_offline:
-            self.bot.logger.warning(
-                "send_channel_message suppressed — radio is offline (repeated send timeouts)"
-            )
-            return False""",
+patch(
+    "modules/command_manager.py",
+    """                self.logger.warning(
+                    "Channel message to %s exceeds %d UTF-8 bytes (%d); "
+                    "auto-splitting into %d chunk(s)",
+                    channel,
+                    budget,
+                    content_bytes,
+                    len(chunks),
+                )
+""",
+    """                # (add-on) upstream's split warning left out: modules/long_replies.py logged one line already
+""",
 )

@@ -1301,6 +1301,25 @@
       "help": "p2000 : dernier message. p2000 3 | p2000 spoed | p2000 <lieu> | p2000 vandaag (bilan 24 h). Seulement ici et par MP.",
       "none": "Aucun message P2000 connu pour l'instant.",
       "none_place": "Aucun message P2000 trouvé pour {place}."
+    },
+    "sportres": {
+      "help_result": "resultat <équipe|compétition> : dernier résultat ou score en direct, ex. resultat psg, resultat ligue 1",
+      "help_fixtures": "calendrier <équipe|compétition> : prochains matchs, ex. calendrier psg",
+      "help_standings": "classement <équipe|compétition> : le classement, ex. classement ligue 1",
+      "usage_result": "Utilisation : resultat <équipe ou compétition>, ex. resultat psg ou resultat ligue 1",
+      "usage_fixtures": "Utilisation : calendrier <équipe ou compétition>, ex. calendrier psg",
+      "usage_standings": "Utilisation : classement <équipe ou compétition>, ex. classement ligue 1",
+      "days": "lun,mar,mer,jeu,ven,sam,dim",
+      "date": "{wd} {d}/{m}",
+      "live": "DIRECT",
+      "not_found": "Aucune équipe ou compétition trouvée pour '{query}'.",
+      "many": "Plusieurs équipes : {names}. Tapez le nom complet.",
+      "no_results": "Pas de résultats récents pour {name}.",
+      "no_fixtures": "Aucun match à venir trouvé pour {name}.",
+      "no_standings": "Pas de classement pour {name}.",
+      "played": "{n} j.",
+      "not_ranked": "pas dans le top 25",
+      "error": "Données sportives indisponibles pour le moment, réessayez plus tard."
     }
   },
   "common": {

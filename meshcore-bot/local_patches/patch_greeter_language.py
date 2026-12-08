@@ -32,7 +32,7 @@ def patch(path: str, old: str, new: str) -> None:
 
 
 F = "modules/commands/greeter_command.py"
-LANG_NAMES = (("nl", "Dutch"), ("en", "English"), ("de", "German"), ("fr", "French"), ("da", "Danish"))
+LANG_NAMES = (("nl", "Dutch"), ("en", "English"), ("de", "German"), ("fr", "French"), ("da", "Danish"), ("es", "Spanish"))
 
 patch(
     F,

@@ -20,6 +20,7 @@ Tekens: **DM** = alleen via een DM · **#f1** = in het kanaal #f1 of via DM · �
 - [Handig (Nederland en België)](#handig-nederland-en-belgië)
 - [Weer, zon en ruimte](#weer-zon-en-ruimte)
 - [Leuk](#leuk)
+- [Beheer](#beheer)
 
 ## Basis en hulp
 
@@ -58,6 +59,8 @@ Tekens: **DM** = alleen via een DM · **#f1** = in het kanaal #f1 of via DM · �
 | `topr` | `topr  /  topr 7` | Top 3 drukste repeaters. |
 | `topc` | `topc  /  topc 7` | Top 5 meest gebruikte commando's. |
 | `uptime` | `uptime` | Hoe lang de bot al draait. |
+| `advert` | `advert` | De bot stuurt een flood-advert, zodat hij weer op de kaart van anderen staat (max. 1 keer per uur). **DM** |
+| `schedule` | `schedule` | De komende geplande berichten en hoe vaak de bot adverteert. |
 
 ## Spellen en community
 
@@ -200,6 +203,7 @@ volgende sessie begint, bijvoorbeeld "Over 2:15 uur begint de kwalificatie".
 | `satpass` | `satpass iss` | Wanneer een satelliet overkomt. 🌐 |
 | `airplanes`<br><sub>ook: planes, aircraft</sub> | `airplanes`  /  `airplanes here`  /  `airplanes 50.9,5.9` | Vliegtuigen boven de bot (of boven een plek), met hoogte en type. Staat standaard uit (kaart *airplanes*). Eenheden kies je op die kaart: metrisch, imperiaal of luchtvaart. 🌐 |
 | `alert`<br><sub>ook: incident</sub> | `alert <plaats>` | Actieve noodmeldingen (PulsePoint, vooral VS). 🌐 |
+| `gwx`<br><sub>ook: globalweather, gwxa</sub> | `gwx Tokyo`  /  `gwx Tokyo 3d` | Weer voor elke plek ter wereld (Open-Meteo). Sinds 1.7.0 met een eigen kaart *gwx*. 🌐 |
 
 ## Leuk
 
@@ -213,6 +217,31 @@ volgende sessie begint, bijvoorbeeld "Over 2:15 uur begint de kwalificatie".
 | `sudo`<br><sub>ook: ls -la, rm -rf, ...</sub> | `sudo make coffee` | Doet alsof je een schurkencomputer hackt. |
 | `catfact`<br><sub>ook: cat, meow</sub> | `catfact` | Kattenfeitje (verborgen commando). 🌐 |
 | `sports`<br><sub>ook: score, scores</sub> | `sports ajax` | Sportuitslagen en programma. 🌐 |
+| `uitslag`<br><sub>ook: result, results, ergebnis, resultat, resultado</sub> | `uitslag psv`, `uitslag eredivisie` | Laatste uitslag of live stand van een team of competitie: voetbal (NL, Europa, UEFA), Amerikaanse sport en NCAA. Zonder iets erachter: de teams op de kaart *uitslag*; daar zet je ook groepen competities aan of uit. 🌐 |
+| `programma`<br><sub>ook: fixtures, spielplan, calendrier, kampe, calendario</sub> | `programma psv` | Komende wedstrijden van een team (alle competities) of de volgende speelronde van een competitie. 🌐 |
+| `stand`<br><sub>ook: standings, tabelle, classement, stilling, clasificacion</sub> | `stand eredivisie`, `stand ajax` | Top 5 van een competitie, of waar een team staat; college: AP Top 25 en de stand in de conference. Twee teams met dezelfde naam: zet de competitie erachter, bv. `stand psv vrouwen eredivisie`. 🌐 |
+| `wc`<br><sub>ook: worldcup</sub> | `wc`  /  `wc group A`  /  `wc netherlands` | WK voetbal: uitslagen, groepsstand en de wedstrijden van een land (alleen tijdens het toernooi). 🌐 |
+
+## Beheer
+
+Alleen voor de beheerder van de bot: de sleutels onder *Admin public keys* (`admin_pubkeys`). Welke commando's daaronder
+vallen staat in `admin_commands`; dit is de standaard.
+
+| Commando | Voorbeeld | Wat het doet |
+|---|---|---|
+| `status` | `status` | Toestand van de bot: uptime, radio, contacten en fouten. |
+| `botlist`<br><sub>ook: botlijst</sub> | `botlist add <naam>`  /  `botlist check <naam>` | Een naam als bot markeren, of als nooit een bot. |
+| `cleanup`<br><sub>ook: opschonen</sub> | `cleanup`  /  `cleanup stale now` | De contactlijst van de radio opruimen. |
+| `reload`<br><sub>ook: reloadconfig, configreload</sub> | `reload` | De instellingen opnieuw inlezen zonder herstart. **DM** |
+| `channelpause`<br><sub>ook: channelresume</sub> | `channelpause`  /  `channelresume` | De antwoorden van de bot in kanalen stilzetten, of weer aanzetten. **DM** |
+| `repeater`<br><sub>ook: repeaters, rp</sub> | `repeater status` | Repeaters in de contactlijst van de radio beheren en opruimen. **DM** |
+| `neighbors`<br><sub>ook: neighbours</sub> | `neighbors` | De directe buren van de bot zoeken (er gaat een vraag de lucht in). **DM** |
+| `webviewer`<br><sub>ook: web, viewer, wv</sub> | `webviewer status` | De koppeling met het dashboard beheren. **DM** |
+| `feed`<br><sub>ook: feeds, rss</sub> | `feed subscribe rss <url> <kanaal>` | RSS- en API-feeds beheren. **DM** |
+| `announce` | `announce <trigger>` | Een vooraf ingestelde mededeling naar kanalen sturen (wie in de announcements-lijst staat). **DM** |
+
+De **begroeting** (kaart *greeter*, standaard uit) heeft geen commando: de bot begroet nieuwe mensen zelf bij hun eerste
+bericht.
 
 ## Spellen, goed om te weten
 

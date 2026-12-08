@@ -73,7 +73,7 @@
     const FEATURES = {
         night: ['Night mode', 'Scheduled messages and feeds stay quiet at night (23:00-07:00).'],
         botnet: ['Bot network', 'Share what your radio hears with other bots of this add-on, over the internet. Nothing personal is shared.'],
-        repeaterwatch: ['Repeater watch', 'A message when a repeater your radio hears directly goes silent.'],
+        repeaterwatch: ['Repeater watch', 'A message when a repeater you chose goes quiet. Choose them on the Repeater watch page.'],
         hasensors: ['Home Assistant sensors', 'The bot\'s numbers as sensors in Home Assistant (sensor.meshcore_bot_...).']
     };
     let st = null;
@@ -185,7 +185,7 @@
             const started = Date.now(); let down = false;
             const poll = function () {
                 fetch('/api/setup', { cache: 'no-store' }).then(function (r) {
-                    if (r.ok && (down || Date.now() - started > 90000)) { window.location.href = '/'; return; }
+                    if (r.ok && (down || Date.now() - started > 90000)) { window.location.href = window.appUrl('/'); return; }
                     if (!r.ok) down = true;
                     setTimeout(poll, 3000);
                 }).catch(function () { down = true; setTimeout(poll, 3000); });

@@ -19,13 +19,13 @@ GROUPS = {
     "nlbe": ["noodnummers", "aed", "buien", "weerwaarschuwing", "beving", "storing", "file", "wegwerk", "ov", "tanken",
              "laadpaal", "energieprijs", "waterstand", "straling", "kenteken", "feestdag"],
     "weather": ["wx", "rain", "aqi", "sun", "moon", "aurora", "solar", "hfcond", "solarforecast", "satpass", "alert", "airplanes"],
-    "fun": ["weetje", "quote", "joke", "dadjoke", "morse", "hacker", "catfact", "sports"],
+    "fun": ["weetje", "quote", "joke", "dadjoke", "morse", "hacker", "catfact", "sports", "uitslag", "programma", "stand"],
     "f1": ["f1"],
 }
 # services that follow a command group
 GROUP_SERVICES = {"f1": ["F1"]}
 # extras: card section -> key in the wizard
-FEATURES = {"night": "NightMode", "botnet": "BotNetwork", "repeaterwatch": "RepeaterWatch", "hasensors": "HASensors"}
+FEATURES = {"night": "NightMode", "botnet": "BotNetwork", "repeaterwatch": "Repeater_Watch", "hasensors": "HASensors"}
 
 
 def _split(raw: Any) -> list:

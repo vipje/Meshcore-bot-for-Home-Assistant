@@ -79,7 +79,7 @@ patch(
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ 'active' if request.path == '/bots' }}" href="/bots">
+                        <a class="nav-link {{ 'active' if request.path == '/bots' }}" href="{{ request.script_root }}/bots">
                             <i class="fas fa-robot"></i> Bots
                         </a>
                     </li>

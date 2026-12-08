@@ -136,7 +136,7 @@ patch(
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ 'active' if request.path == '/radar' }}" href="/radar">
+                        <a class="nav-link {{ 'active' if request.path == '/radar' }}" href="{{ request.script_root }}/radar">
                             <i class="fas fa-satellite-dish"></i> Radar
                         </a>
                     </li>

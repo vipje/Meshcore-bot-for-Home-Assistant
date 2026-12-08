@@ -106,7 +106,7 @@ patch(
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ 'active' if request.path == '/games' }}" href="/games">
+                        <a class="nav-link {{ 'active' if request.path == '/games' }}" href="{{ request.script_root }}/games">
                             <i class="fas fa-trophy"></i> Games
                         </a>
                     </li>

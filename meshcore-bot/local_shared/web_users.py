@@ -44,7 +44,7 @@ PAGES: dict = {
     "botnet": {"path": "/botnet", "label": "Bot network", "api": ["/api/botnet", "/api/botnet/history"]},
 }
 # Always allowed for any logged-in user (the banner, the user's own info, the page scripts, logging out).
-ALWAYS = ("/logout", "/api/banner-status", "/webui/", "/static/", "/_ingress/", "/favicon", "/apple-touch-icon",
+ALWAYS = ("/logout", "/api/banner-status", "/webui/", "/static/", "/favicon", "/apple-touch-icon",
           "/site.webmanifest")
 
 _lock = threading.Lock()

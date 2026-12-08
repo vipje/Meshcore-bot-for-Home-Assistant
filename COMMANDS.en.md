@@ -22,6 +22,7 @@ Signs: **DM** = direct message only · **#f1** = in the #f1 channel or by DM · 
 - [Useful (Netherlands and Belgium)](#useful-netherlands-and-belgium)
 - [Weather, sun and space](#weather-sun-and-space)
 - [Fun](#fun)
+- [Admin](#admin)
 
 ## Basics and help
 
@@ -60,6 +61,8 @@ Signs: **DM** = direct message only · **#f1** = in the #f1 channel or by DM · 
 | `topr` | `topr  /  topr 7` | Top 3 busiest repeaters. |
 | `topc` | `topc  /  topc 7` | Top 5 most used commands. |
 | `uptime` | `uptime` | How long the bot has been running. |
+| `advert` | `advert` | The bot sends a flood advert, so it shows up on other people's maps again (at most once an hour). **DM** |
+| `schedule` | `schedule` | The upcoming scheduled messages and how often the bot advertises. |
 
 ## Games and community
 
@@ -202,6 +205,7 @@ session starts, for example "The qualifying starts in 2:15 h".
 | `satpass` | `satpass iss` | When a satellite passes over. 🌐 |
 | `airplanes`<br><sub>also: planes, aircraft</sub> | `airplanes`  /  `airplanes here`  /  `airplanes 50.9,5.9` | Aircraft above the bot (or a place), with altitude and type. Off by default (card *airplanes*). Units are chosen on that card: metric, imperial or aviation. 🌐 |
 | `alert`<br><sub>also: incident</sub> | `alert <place>` | Active emergency incidents (PulsePoint, mainly US). 🌐 |
+| `gwx`<br><sub>also: globalweather, gwxa</sub> | `gwx Tokyo`  /  `gwx Tokyo 3d` | Weather for any place in the world (Open-Meteo). Has its own card *gwx* since 1.7.0. 🌐 |
 
 ## Fun
 
@@ -215,6 +219,31 @@ session starts, for example "The qualifying starts in 2:15 h".
 | `sudo`<br><sub>also: ls -la, rm -rf, ...</sub> | `sudo make coffee` | Pretends you are hacking a villain's computer. |
 | `catfact`<br><sub>also: cat, meow</sub> | `catfact` | A cat fact (hidden command). 🌐 |
 | `sports`<br><sub>also: score, scores</sub> | `sports ajax` | Sports results and fixtures. 🌐 |
+| `uitslag`<br><sub>also: result, results, ergebnis, resultat, resultado</sub> | `result psv`, `result nfl` | Latest result or live score of a team or competition: football (NL, Europe, UEFA), US sports and NCAA. Without anything after it: the teams on the *uitslag* card, where you also switch groups of competitions on or off. 🌐 |
+| `programma`<br><sub>also: fixtures, spielplan, calendrier, kampe, calendario</sub> | `fixtures psv` | Next matches of a team (every competition) or the next round of a competition. 🌐 |
+| `stand`<br><sub>also: standings, tabelle, classement, stilling, clasificacion</sub> | `standings epl`, `standings oregon state` | Top 5 of a competition, or where a team stands; college: AP Top 25 and the conference table. Two teams with the same name: add the competition, e.g. `result oregon state ncaab`. 🌐 |
+| `wc`<br><sub>also: worldcup</sub> | `wc`  /  `wc group A`  /  `wc netherlands` | World Cup football: scores, group tables and a nation's matches (only during the tournament). 🌐 |
+
+## Admin
+
+Only for the bot's admin: the keys under *Admin public keys* (`admin_pubkeys`). Which commands count as admin is set in
+`admin_commands`; this is the default.
+
+| Command | Example | What it does |
+|---|---|---|
+| `status` | `status` | State of the bot: uptime, radio, contacts and errors. |
+| `botlist`<br><sub>also: botlijst</sub> | `botlist add <name>`  /  `botlist check <name>` | Mark a name as a bot, or as never a bot. |
+| `cleanup`<br><sub>also: opschonen</sub> | `cleanup`  /  `cleanup stale now` | Clean up the radio's contact list. |
+| `reload`<br><sub>also: reloadconfig, configreload</sub> | `reload` | Read the settings again without a restart. **DM** |
+| `channelpause`<br><sub>also: channelresume</sub> | `channelpause`  /  `channelresume` | Pause the bot's replies in channels, or resume them. **DM** |
+| `repeater`<br><sub>also: repeaters, rp</sub> | `repeater status` | Manage and clean up the repeaters in the radio's contact list. **DM** |
+| `neighbors`<br><sub>also: neighbours</sub> | `neighbors` | Find the bot's direct neighbours (sends a request on the air). **DM** |
+| `webviewer`<br><sub>also: web, viewer, wv</sub> | `webviewer status` | Manage the link with the dashboard. **DM** |
+| `feed`<br><sub>also: feeds, rss</sub> | `feed subscribe rss <url> <channel>` | Manage RSS and API feeds. **DM** |
+| `announce` | `announce <trigger>` | Send a prepared announcement to channels (whoever is on the announcements list). **DM** |
+
+The **greeting** (card *greeter*, off by default) has no command: the bot greets new people itself on their first
+message.
 
 ## Games, good to know
 

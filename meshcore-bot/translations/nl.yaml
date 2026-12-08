@@ -98,7 +98,7 @@ configuration:
         description: Poort van het dashboard. De knop Web-UI openen wijst altijd naar 8081.
       lan_access:
         name: Bereikbaar via het netwerk
-        description: "Laat aan om het dashboard ook op de webviewer-poort te openen vanaf elk apparaat op je netwerk. Zet uit zodra de zijbalk werkt: de poort is dan dicht voor het netwerk en het dashboard is alleen via Home Assistant (zijbalk) te bereiken. Het wachtwoord is dan niet meer nodig."
+        description: "Laat aan om het dashboard ook op de webviewer-poort te openen vanaf elk apparaat op je netwerk; daarvoor is een wachtwoord nodig (zonder weigert de poort alles). Zet uit zodra de zijbalk werkt: de poort is dan dicht voor het netwerk en het dashboard is alleen via Home Assistant (zijbalk) te bereiken. Het wachtwoord is dan niet meer nodig."
       password:
         name: Wachtwoord
         description: Aanbevolen. Leeg betekent dat iedereen op je netwerk het dashboard kan openen.

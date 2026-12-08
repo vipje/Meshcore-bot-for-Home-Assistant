@@ -145,7 +145,7 @@ check("https://example.org/mylist " in text, "een eigen link blijft zoals hij is
 
 # ---------------------------------------------------------------- standard hint texts per language
 ch = import_with_stubs("modules.channel_hint")
-for lang, word in (("en", "Happy to help"), ("nl", "We helpen"), ("de", "Gerne helfen"), ("fr", "Avec plaisir"), ("da", "Vi hjælper"), ("es", "Happy to help")):
+for lang, word in (("en", "Happy to help"), ("nl", "We helpen"), ("de", "Gerne helfen"), ("fr", "Avec plaisir"), ("da", "Vi hjælper"), ("es", "Te ayudamos"), ("it", "Happy to help")):
     cfg = configparser.ConfigParser(); cfg["Localization"] = {"language": lang}
     check(ch.default_texts(cfg)[0].startswith(word), f"standaard verwijstekst ({lang}) begint met '{word}'")
 

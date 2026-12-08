@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-SUPPORTED = ("nl", "en", "de", "fr", "da")
+SUPPORTED = ("nl", "en", "de", "fr", "da", "es")
 
 # words that are normal in more than one of our languages: no switch when the bot's language is one of them
 SHARED_WORDS = {

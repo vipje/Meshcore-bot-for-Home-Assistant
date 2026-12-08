@@ -53,7 +53,7 @@ check(SL.detect(c, "hallo") is None and SL.detect(c, "Hallo!") is None, "hallo (
 check(SL.detect(config(lang="en"), "hallo") == "de", "hallo bij een Engelse bot: Duits (zoals upstream)")
 check(SL.detect(c, "test") is None and SL.detect(c, "ping") is None, "commandowoorden: geen wissel")
 check(SL.detect(config(auto=False), "bonjour") is None, "AutoLanguage uit: nooit een wissel")
-check(SL.detect(c, "hola") is None, "Spaans: geen eigen teksten, dus geen wissel")
+check(SL.detect(c, "ciao") is None, "Italiaans: geen eigen teksten, dus geen wissel")
 if HAVE_LANGDETECT:
     check(SL.detect(c, "Bonne soirée et bonne nuit à tous") == "fr", "zin in het Frans -> fr")
     check(SL.detect(c, "Guten Abend zusammen, hört mich jemand?") == "de", "zin in het Duits -> de")

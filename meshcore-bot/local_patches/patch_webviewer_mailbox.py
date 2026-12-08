@@ -64,7 +64,7 @@ patch(
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ 'active' if request.path == '/mailbox' }}" href="/mailbox">
+                        <a class="nav-link {{ 'active' if request.path == '/mailbox' }}" href="{{ request.script_root }}/mailbox">
                             <i class="fas fa-envelope"></i> Mailbox
                         </a>
                     </li>

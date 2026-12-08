@@ -106,9 +106,11 @@ Messages longer than *Maximum message length* are split into several messages.
 ### Web viewer
 
 The dashboard. Reachable in the Home Assistant sidebar (**MeshCore Bot**, works through Nabu Casa or your own domain too) and with the
-**Open Web UI** button (port 8081). Both show the same dashboard. Set a password if port 8081 is reachable from your network. The sidebar
-needs no second login: Home Assistant already checked who you are (only requests from the Supervisor itself count as the sidebar). If you only
-use the sidebar, you can leave the password empty and block port 8081 in your router or firewall.
+**Open Web UI** button (port 8081). Both show the same dashboard. The sidebar needs no second login: Home Assistant already
+checked who you are (only requests from the Supervisor itself count as the sidebar; since 1.7.0 this is meshcore-bot's own
+Home Assistant support). **Port 8081 needs a password since 1.7.0:** without one it refuses every request that does not come
+through the sidebar. With a password, a few pages (overview, Contacts, Mesh) can be seen without logging in, everything else
+asks for the password or a dashboard account.
 **Closing port 8081:** once the sidebar works, switch **Reachable from the network** off. The port is then closed to your network and the
 dashboard is only available in the sidebar, so the password can stay empty. Switch it on again to use `http://<host>:8081` (and set a password).
 The sidebar uses a fixed port (`ingress_port: 8081`); if you change the viewer port, the sidebar entry stops working until `ingress_port`
@@ -610,11 +612,10 @@ Commands for everyone on the mesh. Each has a card on the Plugins page with an o
   `direct_neighbours` (7 days), `noise_floor`, `airtime_tx`, `airtime_rx` (from the radio, no airtime), `map_uploads_today`,
   `farm_players` and `farm_richest`. Sensors without data are left out. Written through Home Assistant's API like the
   heartbeat: after a Home Assistant restart they are back within minutes.
-- **RepeaterWatch** (card **RepeaterWatch**, on by default): watches the repeaters the radio hears directly (neighbour
-  discovery, last 7 days) and any names or key prefixes under *Also watch*. When one has not been heard (advert or
-  neighbour reply) for *Silent after* hours (default 24), the bot logs "RepeaterWatch: stil: ...", which the
-  **Notifications** card sends to your room, channel or DM like the other repeater warnings, and puts a notification in
-  Home Assistant (can be switched off). Once per silence, and "weer gehoord" when it is back. Checked every hour.
+- **Repeater watch** (upstream's, since 1.7.0; menu *Repeater watch*, off by default): watches the repeaters you choose
+  on that page (or star in Contacts). One counts as offline when neither its advert nor any packet it relays has been
+  heard for *offline_after_hours* (default 24); the bot then sends one notice to the channels, DMs, Discord or Telegram
+  set there, and one when it is back. The add-on's own RepeaterWatch card (up to 1.6.x) is gone.
 - **Radar page:** two tabs. *Channel radar* shows which hashtag channels are in use around the bot. **Repeater radar**
   lists every repeater the bot heard in the last 24 hours, 7 or 30 days, from its own records (nothing is sent): place and
   distance to the bot, last heard, SNR and hops of its last advert, adverts in the period, *Direct* (the bot's radio
@@ -705,7 +706,7 @@ Commands for everyone on the mesh. Each has a card on the Plugins page with an o
 - **Contact list:** the radio holds at most ~350 contacts. The **ContactCleanup** card trims it from *trigger_at* down
   to *target*; with *Also remove repeaters that are still heard* (on) far repeaters (most hops) make room when all are
   active. People and room servers active within *keep_days*, direct neighbours, repeaters meshcore-ha follows,
-  RepeaterWatch's list, starred and favourites stay. The bot does not need repeaters in the radio for paths, the map or
+  Repeater watch's list, starred and favourites stay. The bot does not need repeaters in the radio for paths, the map or
   the radar; those use its own database.
 - **Games page:** the dashboard has a *Games* menu item (next to *Bots*) with all standings in one place: Mesh RPG, DX Jacht, karma,
   check-in streaks, the open `voorspel` question and the F1 prediction game. Read-only, refreshes every minute, bots left out.

@@ -84,7 +84,7 @@ def plan_cleanup(
     room servers then), farthest first (most hops; unknown path counts as far). The bot does not need repeaters in the
     radio's contacts for paths, the map or the radar (those come from its database), only to log in to them, and a
     full list makes the firmware overwrite people who talk to the bot. protected_prefixes: key beginnings that are
-    never removed (repeaters meshcore-ha follows, direct neighbours, RepeaterWatch)."""
+    never removed (repeaters meshcore-ha follows, direct neighbours, Repeater Watch)."""
     now = time.time() if now is None else now
     need = len(contacts) - target
     if need <= 0:
@@ -196,7 +196,7 @@ class ContactCleanupService(BaseServicePlugin):
          "default": True,
          "help": ("When the list is full of repeaters that are all still active, nothing could go and the radio overwrote "
                   "people instead. With this on, far repeaters (most hops) make room. Never removed: direct neighbours, "
-                  "repeaters meshcore-ha follows (HARepeater), RepeaterWatch's list, starred and favourites. Paths, the "
+                  "repeaters meshcore-ha follows (HARepeater), Repeater Watch's list, starred and favourites. Paths, the "
                   "map and the radar keep working (they use the bot's database).")},
         {"key": "stale_enabled", "label": "Weekly removal of silent contacts", "type": "bool", "default": False,
          "help": "Once a week, whatever the fill level, contacts that have been silent for too long are removed."},
@@ -314,7 +314,7 @@ class ContactCleanupService(BaseServicePlugin):
 
     def _protected_prefixes(self) -> tuple:
         """Key beginnings never removed: repeaters meshcore-ha follows (HARepeater telemetry, 30 days), direct
-        neighbours (neighbour discovery, 7 days) and RepeaterWatch's 'Also watch' prefixes."""
+        neighbours (neighbour discovery, 7 days) and the keys on upstream's Repeater Watch list ([Repeater_Watch] watch)."""
         out: set = set()
         try:
             with self.bot.db_manager.connection() as conn:
@@ -328,8 +328,8 @@ class ContactCleanupService(BaseServicePlugin):
         except Exception as e:  # noqa: BLE001
             self.logger.debug("ContactCleanup: kon gevolgde repeaters niet lezen: %s", e)
         cfg = self.bot.config
-        if cfg.has_section("RepeaterWatch"):
-            for part in (cfg.get("RepeaterWatch", "extra", fallback="") or "").strip("[]").replace("'", "").split(","):
+        if cfg.has_section("Repeater_Watch"):
+            for part in (cfg.get("Repeater_Watch", "watch", fallback="") or "").strip("[]").replace("'", "").split(","):
                 p = part.strip().lower()
                 if len(p) >= 4 and all(c in "0123456789abcdef" for c in p):
                     out.add(p)

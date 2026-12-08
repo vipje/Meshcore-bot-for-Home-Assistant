@@ -42,6 +42,11 @@ TEXTS = {
         "need": "Selv en bot? Kræver: Home Assistant, en MeshCore-USB-radio (f.eks. Seeed XIAO ESP32S3) og add-ons MeshCore Proxy + Bot.",
         "more": "Mere info og download: {url}",
     },
+    "es": {
+        "what": "Soy un bot MeshCore: un complemento de Home Assistant basado en meshcore-bot de agessaman. Escribe help para ver mis comandos.",
+        "need": "¿Quieres uno? Hace falta: Home Assistant, una radio USB MeshCore (p. ej. Seeed XIAO ESP32S3) y los complementos MeshCore Proxy + Bot.",
+        "more": "Más información y descarga: {url}",
+    },
 }
 
 
@@ -94,7 +99,7 @@ class InfoCommand(BaseCommand):
          "options": [
              {"value": "nl", "label": "Nederlands"}, {"value": "en", "label": "English"},
              {"value": "de", "label": "Deutsch"}, {"value": "fr", "label": "Français"},
-             {"value": "da", "label": "Dansk"},
+             {"value": "da", "label": "Dansk"}, {"value": "es", "label": "Español"},
          ]},
         {"key": "extra_line", "label": "One extra line", "type": "str", "default": "",
          "help": "For example who runs this bot. Empty = nothing. Keep it short: a message holds about 130 bytes."},

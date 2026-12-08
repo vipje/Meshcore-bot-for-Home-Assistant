@@ -1,5 +1,54 @@
 # Changelog
 
+## 1.7.0
+
+Built on **meshcore-bot v1.3.0** (was v1.1.0). Everything new upstream comes along: weather from MET Norway and
+Environment Canada, European weather alerts (DWD, Meteoalarm), a second weather source that answers when the first one
+fails, a database that repairs itself, fewer writes to the SD card or disk, a Matrix bridge, and more (see the upstream
+release notes of v1.2.0 and v1.3.0). Worth knowing from upstream: `gwx` is now a normal command with its own card
+(switch it off there and it stays off), and weather units follow one rule (the command's own card, then *Weather*).
+
+Where upstream now does what the add-on did itself, the add-on uses upstream's version and its own is gone:
+
+- **Dashboard in the Home Assistant sidebar**: meshcore-bot's own Home Assistant support (`ha_ingress`). The add-on's
+  own pages (Bots, Games, Radar, Repeater, Mailbox, Problems, Setup, Users, Bot network) work in it as before.
+  **Port 8081 now needs a password**: without one it refuses every request that does not come through the sidebar.
+  With *Reachable from the network* off (the default) nothing changes for you.
+- **Dashboard login**: upstream's login. A few pages (overview, Contacts, Mesh) can be seen without logging in once a
+  password is set. The add-on's dashboard accounts (admin, viewer with chosen pages and repeaters) still work.
+- **Settings set at every start** (add-on options, *Extra config lines*, `override.ini`): shown read-only on the plugin
+  cards ("Managed by Home Assistant") instead of the add-on's own note, and they can no longer be changed there.
+- **Repeater watch**: upstream's (menu *Repeater watch*, off by default; choose the repeaters on that page). It also
+  counts packets a repeater relays, not only its adverts. The add-on's own RepeaterWatch card is gone, and with it the
+  Home Assistant notification, the notice through the Notifications card and the automatic watch on direct neighbours.
+- **Mesh map**: upstream's maps (OpenStreetMap by day, OpenFreeMap dark by night) instead of the Esri maps.
+- **Long replies**: upstream splits them itself and numbers the parts "(1/3)". With the LongReplies card on, the
+  add-on's way still applies (leave parts out, at most N parts, no numbers).
+- **Webhook**: upstream splits long webhook messages itself. *Max message length* is now the total text accepted
+  (default 600, was 140 per message).
+- Also done by upstream now, so the add-on's fixes are gone: the greeter's warm-up runs once, the delayed greeting is
+  sent, the webhook token is a password field, trace waits long enough on long paths.
+
+New:
+
+- **Sport** (GitHub issue #8): three commands, each with a word in every language. `uitslag` / `result`: the latest
+  result or live score; `programma` / `fixtures`: the next matches (a club's matches in every competition at once);
+  `stand` / `standings`: the table, or where a team stands. Football from the Netherlands, Europe and UEFA/FIFA, US
+  sports (NFL, NBA, MLB, NHL, MLS, ...) and NCAA college football and basketball (AP Top 25, conference tables, every
+  college team by name). Default teams, a team per channel and which groups of competitions the bot knows are on the
+  *uitslag* card. Data from ESPN, like upstream's `sports` command (which stays as it is).
+- **Spanish** (GitHub issues #9, #11): bot replies and the add-on options in Spanish, translated by Watanakas. Choose
+  *es* under *Language*. The dashboard itself is still in English for Spanish.
+- **wx and the alert** (GitHub issue #12): with an active weather alert, `wx` sends the alert as a second message. Up
+  to 1.6.x that second message was often refused by the bot's own per-person limit; upstream v1.3.0 lets the second part
+  of the same reply through.
+- **wx with a ZIP code** (GitHub issue #10): switch on *Always name the location* on the weather card (upstream) and
+  `wx 12481` starts with the place name.
+- **Danish**: the new weather texts of upstream v1.3.0 (MET Norway, Environment Canada, DWD and Meteoalarm alerts,
+  weekday letters) in Danish.
+- **Radio offline**: a "radio offline" banner no longer stays after a restart when sending works again (upstream), and
+  the dashboard has a *Clear Offline Flag* button.
+
 ## 1.6.4
 
 - **AnalyzerFeed switched off**: the EU Meshcore Analyzer (meshcore-analyzer.eu, cornmeister.nl, meshcorenetz.de) no

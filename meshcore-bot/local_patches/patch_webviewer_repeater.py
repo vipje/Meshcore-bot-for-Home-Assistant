@@ -57,7 +57,7 @@ patch(
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ 'active' if request.path == '/repeater' }}" href="/repeater">
+                        <a class="nav-link {{ 'active' if request.path == '/repeater' }}" href="{{ request.script_root }}/repeater">
                             <i class="fas fa-broadcast-tower"></i> Repeater
                         </a>
                     </li>

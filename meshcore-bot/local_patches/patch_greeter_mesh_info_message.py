@@ -35,12 +35,12 @@ GREETER = "modules/commands/greeter_command.py"
 patch(
     GREETER,
     """        # Parse multi-part greetings (pipe-separated)
-        if '|' in greeting_template:""",
+        greeting_parts = split_greeting_parts(greeting_template)""",
     """        # A greeting that ends in "|" sends the mesh info as its own message
         mesh_info_own_message = greeting_template.rstrip().endswith('|')
 
         # Parse multi-part greetings (pipe-separated)
-        if '|' in greeting_template:""",
+        greeting_parts = split_greeting_parts(greeting_template)""",
 )
 
 patch(
@@ -59,9 +59,9 @@ patch(
 
 patch(
     GREETER,
-    """         "help": "Default greeting. {sender} = user; separate multi-part messages with |."},""",
-    """         "help": "Default greeting. {sender} = user; \\\\n = new line; separate multi-part messages with |. "
-                 "End with | to give the mesh info its own part. Parts that fit together still go out as one message."},""",
+    """         "help": "Default greeting. Separate multi-part messages with |.",""",
+    """         "help": "Default greeting. Separate multi-part messages with |. "
+                 "End with | to give the mesh info its own part. Parts that fit together still go out as one message.",""",
 )
 
 patch(

@@ -84,13 +84,12 @@ async def main():
     await g.execute(MeshMessage(content="Marco: nog eens", sender_id="Marco👋", channel="Publiek", is_dm=False))
     await asyncio.sleep(1.6)
     check(sent == [], "tweede bericht van dezelfde persoon: niet nog eens begroet")
-    # someone already on the list long ago: a scheduled greeting is still skipped
+    # someone already on the list long ago: no new greeting is scheduled (upstream v1.3.0 decides in execute())
     with db.connection() as c:
         c.execute("UPDATE greeted_users SET greeted_at = datetime('now', '-2 days')")
         c.commit()
-    task = asyncio.create_task(g._send_delayed_greeting(MeshMessage(content="x", sender_id="Marco👋", channel="Publiek", is_dm=False)))
-    g.pending_greetings[("Marco👋", "Publiek")] = task
-    await task
+    await g.execute(MeshMessage(content="Marco: weer terug", sender_id="Marco👋", channel="Publiek", is_dm=False))
+    await asyncio.sleep(1.6)
     check(sent == [], "eerder begroet (oude markering): niet nog eens")
 
 asyncio.run(main())

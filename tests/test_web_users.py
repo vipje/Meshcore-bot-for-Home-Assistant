@@ -156,7 +156,9 @@ check(r.status_code == 400, "laatste admin niet weg zolang er accounts zijn (gee
 r = c2.post("/api/users/save", json={"name": "Baas", "role": "viewer", "pages": ["repeater"]}, headers=H)
 check(r.status_code == 400, "laatste admin niet degraderen")
 
-# Home Assistant sidebar: only from the Supervisor's address, never on the header alone
+# Home Assistant sidebar (upstream's ha_ingress, on in the add-on): only from the Supervisor's address, never on
+# the header alone
+v.ha_ingress = True
 ING = {"X-Ingress-Path": "/api/hassio_ingress/TOKEN"}
 ch = app.test_client()
 r = ch.get("/repeater", headers=ING, environ_base={"REMOTE_ADDR": "172.30.32.2"})

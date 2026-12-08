@@ -70,7 +70,7 @@ patch(
                     </li>
                     {% if botnet_enabled %}
                     <li class="nav-item">
-                        <a class="nav-link {{ 'active' if request.path == '/botnet' }}" href="/botnet">
+                        <a class="nav-link {{ 'active' if request.path == '/botnet' }}" href="{{ request.script_root }}/botnet">
                             <i class="fas fa-network-wired"></i> Bot network
                         </a>
                     </li>

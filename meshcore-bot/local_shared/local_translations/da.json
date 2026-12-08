@@ -982,7 +982,28 @@
           "name": "alerts",
           "description": "Vis alle vejrvarsler"
         }
-      ]
+      ],
+      "source_option_not_available": "Ikke tilgængelig for denne vejrkilde",
+      "day_abbrev": {
+        "Monday": "Ma",
+        "Tuesday": "Ti",
+        "Wednesday": "On",
+        "Thursday": "To",
+        "Friday": "Fr",
+        "Saturday": "Lø",
+        "Sunday": "Sø"
+      },
+      "meteoalarm": {
+        "attribution": "Varsler: MeteoAlarm/EUMETNET",
+        "error_fetching": "Fejl ved hentning af vejrvarsler"
+      },
+      "eccc": {
+        "error_fetching": "Fejl ved hentning af vejrvarsler"
+      },
+      "dwd": {
+        "attribution": "Varsler: DWD via Bright Sky",
+        "error_fetching": "Fejl ved hentning af vejrvarsler"
+      }
     },
     "gwx": {
       "description": "Hent vejrinformation for ethvert sted i verden (brug: gwx Tokyo)",
@@ -1021,7 +1042,8 @@
       "periods": {
         "today": "I dag",
         "tonight": "I nat",
-        "tomorrow": "I morgen"
+        "tomorrow": "I morgen",
+        "overnight": "Nat"
       },
       "weather_descriptions": {
         "0": "Klart",
@@ -1052,7 +1074,8 @@
         "95": "Tordenvejr",
         "96": "Torden m/hagl",
         "99": "Kraftigt tordenvejr",
-        "unknown": "Ukendt"
+        "unknown": "Ukendt",
+        "97": "Kraftigt tordenvejr"
       },
       "warnings": {
         "extreme_heat": "⚠️ Ekstrem varme",
@@ -1062,7 +1085,16 @@
         "heavy_snow": "⚠️ Kraftigt snefald",
         "high_winds": "⚠️ Kraftig vind ({wind_speed} mph)"
       },
-      "pressure_unit": "hpa"
+      "pressure_unit": "hpa",
+      "hourly_not_available": "Timeprognose ikke tilgængelig",
+      "source_option_not_available": "Ikke tilgængelig for denne vejrkilde",
+      "calm": "Stille",
+      "metno": {
+        "error_fetching_api": "Fejl ved hentning af vejrdata fra MET Norway"
+      },
+      "eccc": {
+        "error_fetching_api": "Fejl ved hentning af vejrdata fra Environment Canada"
+      }
     },
     "sports": {
       "description": "Hent sportsresultater og kampprogram (brug: sports [hold/liga])",
@@ -1506,6 +1538,25 @@
       "help": "p2000: seneste melding. p2000 3 | p2000 spoed | p2000 <sted> | p2000 vandaag (optælling 24 t). Kun her og via DM.",
       "none": "Ingen P2000-meldinger kendt endnu.",
       "none_place": "Ingen P2000-melding fundet for {place}."
+    },
+    "sportres": {
+      "help_result": "resultat <hold|turnering>: seneste resultat eller live-stilling, f.eks. resultat fck, resultat superliga",
+      "help_fixtures": "kampe <hold|turnering>: kommende kampe, f.eks. kampe fck",
+      "help_standings": "stilling <hold|turnering>: stillingen, f.eks. stilling superliga",
+      "usage_result": "Brug: resultat <hold eller turnering>, f.eks. resultat fck eller resultat superliga",
+      "usage_fixtures": "Brug: kampe <hold eller turnering>, f.eks. kampe fck",
+      "usage_standings": "Brug: stilling <hold eller turnering>, f.eks. stilling superliga",
+      "days": "man,tir,ons,tor,fre,lør,søn",
+      "date": "{wd} {d}/{m}",
+      "live": "LIVE",
+      "not_found": "Intet hold eller turnering fundet for '{query}'.",
+      "many": "Flere hold: {names}. Skriv det fulde navn.",
+      "no_results": "Ingen nye resultater for {name}.",
+      "no_fixtures": "Ingen kommende kampe fundet for {name}.",
+      "no_standings": "Ingen stilling for {name}.",
+      "played": "{n} kampe",
+      "not_ranked": "ikke i top 25",
+      "error": "Sportsdata er ikke tilgængelige lige nu, prøv igen senere."
     }
   },
   "elapsed": {
@@ -1682,7 +1733,8 @@
         "86": "Kraftige snebyger",
         "95": "Tordenvejr",
         "96": "Torden m/hagl",
-        "99": "Kraftigt tordenvejr"
+        "99": "Kraftigt tordenvejr",
+        "97": "Kraftigt tordenvejr"
       },
       "wind_speed_units": {
         "ms": "m/s",

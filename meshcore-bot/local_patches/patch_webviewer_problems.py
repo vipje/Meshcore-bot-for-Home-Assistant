@@ -83,7 +83,7 @@ patch(
                                 </a>
                             </li>
                             <li>
-                                <a class="dropdown-item {{ 'active' if request.path == '/problems' }}" href="/problems">
+                                <a class="dropdown-item {{ 'active' if request.path == '/problems' }}" href="{{ request.script_root }}/problems">
                                     <i class="fas fa-triangle-exclamation fa-fw me-2"></i>Problems
                                 </a>
                             </li>""",

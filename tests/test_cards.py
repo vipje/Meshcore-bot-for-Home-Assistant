@@ -27,6 +27,8 @@ from modules.settings_schema import validate_field, to_config_string
 viewer = BotDataViewer(config_path=f"{work}/config.ini")
 app = viewer.app; app.config["TESTING"] = True
 client = app.test_client()
+# the add-on switches upstream ha_ingress on (generate_config): without a password only the sidebar gets in
+client.environ_base.update({"REMOTE_ADDR": "172.30.32.2", "HTTP_X_INGRESS_PATH": "/api/hassio_ingress/T"})
 
 fails = []
 def check(cond, msg):
@@ -139,7 +141,8 @@ if gr:
     check(gv["greeting_message"] == c["Greeter_Command"]["greeting_message"] and gv["rollout_days"] == int(c["Greeter_Command"]["rollout_days"]), "begroeting: tekst en dagen kloppen")
     check(gv["channels"] in (["Publiek"], "Publiek"), f"begroeting: kanaal klopt ({gv['channels']!r})")
     extra = gr.get("values") or {}
-    check("dead_air_delay_seconds" in extra and "defer_to_human_greeting" in extra, "begroeting: wachttijd en 'uitstellen aan een mens' staan in het vak met extra sleutels")
+    keys = set(extra) | {f.get("key") for f in gr.get("fields") or []}
+    check("dead_air_delay_seconds" in keys and "defer_to_human_greeting" in keys, "begroeting: wachttijd en 'uitstellen aan een mens' staan op de kaart")
     r = client.post("/api/plugins/command/greeter", json={"section": "Greeter_Command", "enabled": True, "values": {"greeting_message": "Hallo @[{sender}], welkom!", "rollout_days": "3"}})
     g2 = cfg()["Greeter_Command"]
     check(r.status_code == 200 and g2["greeting_message"] == "Hallo @[{sender}], welkom!" and g2["rollout_days"] == "3", "begroeting opslaan lukt")

@@ -254,7 +254,7 @@ def build(opts: dict, data_dir: str) -> configparser.ConfigParser:
         "enabled": bool_str(g("webhook", "enabled", False)),   # fresh install: off until a secret token is set
         "host": "0.0.0.0",
         "port": str(g("webhook", "port", 8765)),
-        "max_message_length": str(g("webhook", "max_message_length", 140)),
+        "max_message_length": str(g("webhook", "max_message_length", 600)),   # total text accepted; upstream splits it
         "secret_token": g("webhook", "secret_token"),
     }
 
@@ -264,7 +264,7 @@ def build(opts: dict, data_dir: str) -> configparser.ConfigParser:
         "password": g("room_server", "password"),
     }
 
-    # lan_access false: listen only on the add-on's internal address (see patch_webviewer_ingress.py), so
+    # lan_access false: listen only on the add-on's internal address (see patch_webviewer_ingress.py; the sidebar is upstream's ha_ingress), so
     # the viewer port is closed to the local network and the dashboard is only reachable in the sidebar.
     # Without a known internal address the viewer stays open rather than locking you out.
     viewer_host = "0.0.0.0"
@@ -278,6 +278,9 @@ def build(opts: dict, data_dir: str) -> configparser.ConfigParser:
     cfg["Web_Viewer"] = {
         "enabled": bool_str(g("webviewer", "enabled", True)),
         "host": viewer_host,
+        # the sidebar (Home Assistant ingress) through upstream's own support (v1.3.0): sidebar requests count as admin;
+        # without a password the viewer port refuses everything else (with lan_access off it is not even reachable)
+        "ha_ingress": "true",
         "port": str(g("webviewer", "port", 8081)),
         "web_viewer_password": g("webviewer", "password"),
     }
@@ -348,13 +351,11 @@ def build(opts: dict, data_dir: str) -> configparser.ConfigParser:
     # NLAlert: NL-Alert warnings and the monthly siren test in a channel (modules/nl_alert.py). Off.
     cfg["NLAlert"] = {"enabled": "false", "channel": "#nlalert", "provinces": "", "radius_km": "0", "siren_test": "true",
                       "poll_seconds": "120"}
-    # RepeaterWatch: a directly heard repeater that goes silent is reported (Notifications + Home Assistant). On.
     # Setup: the first-start wizard on the dashboard (a banner until it is done). Only a new installation starts at
     # "false"; an update of an existing installation gets "true" (see merge_with_existing).
     cfg["Setup"] = {"done": "false"}
     # FarmDaily: the Farming Idle's task of the day in the games channel at 06:00. On (posts nothing without a games channel).
     cfg["FarmDaily"] = {"enabled": "true", "time": "06:00", "invite_time": "14:00", "orders_time": "12:00", "channel": ""}
-    cfg["RepeaterWatch"] = {"enabled": "true", "silent_hours": "24", "extra": "", "ha_notification": "true"}
     cfg["NightMode"] = {"enabled": "false", "start": "23:00", "end": "07:00", "scheduled": "true", "feeds": "true", "webhook": "false"}
 
     for name in DEFAULT_OFF:
@@ -433,7 +434,7 @@ def apply_maintenance(opts: dict, db_path: str) -> None:
 
 STATE_FILE = "generated_keys.json"
 # What the dashboard's plugin cards show as "set again at every start" (written at every start, see main()).
-STARTUP_OVERRIDES_FILE = "startup_overrides.json"
+MANAGED_KEYS_FILE = "ha_managed_keys.json"   # upstream v1.3.0 modules/managed_keys.py reads it (run.sh exports it)
 SOURCE_ENABLE = "Commands → Enable in the add-on Configuration"
 SOURCE_DISABLE = "Commands → Disable in the add-on Configuration"
 SOURCE_EXTRA = "Advanced → Extra config lines in the add-on Configuration"
@@ -446,7 +447,7 @@ SOURCE_OVERRIDE = "override.ini in the add-on's config folder"
 # it was rewritten on every start until 2.6.1.
 MOVED_SECTIONS = {"Notifications", "ContactCleanup", "RoomServer_Login", "HomeAssistantBridge",
                   "Webhook", "ChannelHint", "Greeter_Command", "HARepeater", "F1", "F1_Command", "Heartbeat",
-                  "AutoLanguage", "Reminders", "Community", "ChannelRadar", "NightMode", "GamesChannel", "BotNetwork", "InstallCount", "AutoChannels", "HASensors", "RepeaterWatch", "Setup", "FarmDaily", "ProblemLog", "Mailbox", "NameHunt", "ObserverFeed", "NLAlert", "AnalyzerFeed", "P2000"}
+                  "AutoLanguage", "Reminders", "Community", "ChannelRadar", "NightMode", "GamesChannel", "BotNetwork", "InstallCount", "AutoChannels", "HASensors", "Setup", "FarmDaily", "ProblemLog", "Mailbox", "NameHunt", "ObserverFeed", "NLAlert", "AnalyzerFeed", "P2000"}
 # Never removed by the "generated last time but not now" cleanup: the moved sections, and the scheduled
 # messages (the dashboard's Schedule page owns them since 2.8.0; the old announcement option is gone).
 KEEP_SECTIONS = MOVED_SECTIONS | {"Scheduled_Messages"}
@@ -569,15 +570,15 @@ def apply_override(merged: configparser.ConfigParser, user_dir: str) -> list:
     return done
 
 
-def write_startup_overrides(merged: configparser.ConfigParser, sources: dict, path: str) -> None:
-    """[{section, key, value, source}] of every key an add-on option or override.ini sets at every start, so the
-    dashboard's plugin card can say that a change there does not last (GitHub issue #1: plugins "switched off by
-    themselves" overnight, at the next start)."""
-    rows = [{"section": s, "key": k, "value": merged.get(s, k, fallback=""), "source": src}
-            for (s, k), src in sorted(sources.items())]
+def write_managed_keys(sources: dict, path: str) -> None:
+    """[[section, key], ...] of every key an add-on option or override.ini sets at every start. Upstream's web viewer
+    (v1.3.0, modules/managed_keys.py) shows those settings read-only on the plugin cards and refuses to save over them,
+    so a change on a card can no longer be undone silently at the next start (GitHub issue #1: plugins "switched off
+    by themselves" overnight)."""
+    pairs = sorted([s, k] for (s, k) in sources)
     try:
         with open(path, "w", encoding="utf-8") as fh:
-            json.dump(rows, fh, ensure_ascii=False)
+            json.dump(pairs, fh, ensure_ascii=False)
     except OSError as exc:
         print(f"generate_config: could not store {path}: {exc}", file=sys.stderr)
 
@@ -614,7 +615,7 @@ def main() -> int:
             sources[pair] = SOURCE_OVERRIDE
     with open(config_path, "w", encoding="utf-8") as fh:
         merged.write(fh)
-    write_startup_overrides(merged, sources, os.path.join(data_dir, STARTUP_OVERRIDES_FILE))
+    write_managed_keys(sources, os.path.join(data_dir, MANAGED_KEYS_FILE))
     if user_dir:
         write_user_copy(config_path, user_dir)
     try:

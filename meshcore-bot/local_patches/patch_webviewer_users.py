@@ -13,6 +13,11 @@
 - Every HTML page gets three small scripts: /webui/me.js (who is logged in), /webui/i18n.js (the dashboard texts in the
   bot's language, [Localization] language) and /webui/webui.js (translates the page, also what appears later, hides
   menu items a viewer cannot open, adds "Log out").
+
+Built on upstream v1.3.0's login: an admin (the add-on password or an admin account) gets upstream's own
+`authenticated_admin` session, so everything upstream reserves for the admin (live connection, settings, logs) keeps
+working as upstream meant it. A viewer account is logged in but not admin. Upstream's public pages (overview,
+Contacts, Mesh, Multibyte rollout) stay open to visitors without a login, as upstream decided.
 """
 import pathlib
 import sys
@@ -35,11 +40,11 @@ def patch(path: str, old: str, new: str) -> None:
 
 APP = "modules/web_viewer/app.py"
 
-# 1. helpers + login needed with a password or with accounts; the role check right after it
+# 1. helpers, and the account check that runs before upstream's require_auth
 patch(
     APP,
-    """        # Authentication middleware (BUG-001)
-        _EXEMPT_PATHS = frozenset([""",
+    """        # Authentication middleware (BUG-001).
+""",
     """        # (add-on) dashboard users (modules/web_users.py)
         import sqlite3 as _wu_sqlite3
         from contextlib import closing as _wu_closing
@@ -48,8 +53,11 @@ patch(
         def _wu_db():
             return _wu_closing(_wu_sqlite3.connect(self.db_path, timeout=30))
 
+        def _wu_accounts():
+            return _web_users.any_users(_wu_db)
+
         def _wu_auth_on():
-            return bool(self.web_viewer_password) or _web_users.any_users(_wu_db)
+            return bool(self.web_viewer_password) or _wu_accounts()
 
         def _wu_lang():
             try:
@@ -58,51 +66,21 @@ patch(
                 return 'en'
 
         def _wu_from_ha():
-            # the Home Assistant sidebar (ingress): HA already logged the user in (the panel is for HA admins only).
-            # Trusted only when it really comes from the Supervisor's fixed internal address, never on the header alone.
-            return bool(request.headers.get('X-Ingress-Path')) and request.remote_addr == '172.30.32.2'
+            # the Home Assistant sidebar (upstream's ha_ingress): HA already logged the user in (HA admins only)
+            return self.is_ha_ingress_request()
 
         self._wu_db = _wu_db
         self._wu_from_ha = _wu_from_ha
         self._wu_auth_on = _wu_auth_on
         self._wu_lang = _wu_lang
 
-        # Authentication middleware (BUG-001)
-        _EXEMPT_PATHS = frozenset([""",
-)
-
-patch(
-    APP,
-    """        def require_auth():
-            if not self.web_viewer_password:
-                return  # Auth disabled — no password configured
-            if request.path in _EXEMPT_PATHS or request.path.startswith('/static/'):
-                return
-            if session.get('authenticated'):
-                return
-            if request.path.startswith('/api/'):
-                return make_response(jsonify({'error': 'Authentication required'}), 401)
-            next_url = request.path
-            return redirect(url_for('login', next=next_url))
-""",
-    """        def require_auth():
-            if not _wu_auth_on():
-                return  # Auth disabled — no password and no dashboard accounts
-            if request.path in _EXEMPT_PATHS or request.path.startswith(('/static/', '/webui/')):
-                return
-            if _wu_from_ha():
-                return
-            if session.get('authenticated'):
-                return
-            if request.path.startswith('/api/'):
-                return make_response(jsonify({'error': 'Authentication required'}), 401)
-            next_url = request.path
-            return redirect(url_for('login', next=next_url))
-
         @self.app.before_request
         def web_user_access():
             # (add-on) named accounts: reload the account on every request (a change or a delete works at once)
             g.web_user = None
+            if not hasattr(g, 'csp_nonce'):
+                # runs before upstream's create_csp_nonce(); a refusal below still needs the nonce for its headers
+                g.csp_nonce = secrets.token_urlsafe(24)
             if _wu_from_ha():
                 return
             if not session.get('authenticated') or not session.get('user'):
@@ -119,32 +97,97 @@ patch(
                     return make_response(jsonify({'error': 'Authentication required'}), 401)
                 return redirect(url_for('login'))
             session['role'] = user['role']
+            if user['role'] == 'admin':
+                session['authenticated_admin'] = True
+            else:
+                session.pop('authenticated_admin', None)   # an admin account changed into a viewer
             g.web_user = user
-            if _web_users.may_request(user, request.method, request.path):
+            if user['role'] == 'admin' or _web_users.may_request(user, request.method, request.path):
                 return
             if request.path.startswith(('/api/', '/socket.io')) or request.method not in ('GET', 'HEAD'):
                 return make_response(jsonify({'error': 'Not allowed for this account (read-only)'}), 403)
             target = _web_users.first_page(user)
             if target and target != request.path:
                 return redirect(target)
-            return make_response('No pages are shared with this account. <a href="/logout">Log out</a>', 403)
+            return make_response(f'No pages are shared with this account. <a href="{request.script_root}/logout">Log out</a>', 403)
+
+        # Authentication middleware (BUG-001).
 """,
 )
 
-# 2. login with a name, rate limit, role in the session; logout clears everything
+# 1b. login is needed with a password OR with accounts; the HA sidebar (add-on ingress) counts as admin
+patch(
+    APP,
+    """        return self.ha_ingress or bool(self.web_viewer_password)
+""",
+    """        # (add-on) dashboard accounts (the sidebar is upstream's is_ha_ingress_request above)
+        wu_auth_on = getattr(self, '_wu_auth_on', None)
+        return self.ha_ingress or bool(self.web_viewer_password) or bool(wu_auth_on is not None and wu_auth_on())
+""",
+)
+
+patch(
+    APP,
+    """            if path.startswith('/static/') or path == '/api/stream_data':
+                return
+            if not self.web_viewer_password:
+""",
+    """            if path.startswith(('/static/', '/webui/')) or path == '/api/stream_data':
+                return   # (add-on) /webui/: the translation scripts, also on the login page
+            if not self.web_viewer_password and not _wu_accounts():
+""",
+)
+
+patch(
+    APP,
+    """            if session.get('authenticated_admin'):
+                return
+            # HEAD and OPTIONS""",
+    """            if session.get('authenticated_admin'):
+                return
+            if session.get('authenticated') and session.get('user'):
+                return   # (add-on) a viewer account: web_user_access() already checked this request
+            # HEAD and OPTIONS""",
+)
+
+# 1c. templates: "login needed" also with only accounts
+patch(
+    APP,
+    """                auth_enabled = bool(self.web_viewer_password)
+""",
+    """                auth_enabled = bool(self.web_viewer_password) or bool(getattr(self, '_wu_auth_on', None) and self._wu_auth_on())
+""",
+)
+
+# 2. login with a name, rate limit; an admin gets upstream's authenticated_admin, a viewer only "logged in"
 patch(
     APP,
     """            if not self.web_viewer_password:
                 return redirect(url_for('index'))
             if request.method == 'POST':
                 password = request.form.get('password', '')
-                if password == self.web_viewer_password:
-                    session['authenticated'] = True
+                # Hash both sides so compare_digest always sees equal-length
+                # digests (avoids TypeError / length short-circuit on ==).
+                expected = hmac.new(
+                    b'web-viewer-login',
+                    self.web_viewer_password.encode('utf-8'),
+                    'sha256',
+                ).digest()
+                provided = hmac.new(
+                    b'web-viewer-login',
+                    password.encode('utf-8'),
+                    'sha256',
+                ).digest()
+                if hmac.compare_digest(provided, expected):
+                    session.clear()
+                    session['authenticated_admin'] = True
+                    # Ties this login's Socket.IO connections together so logout
+                    # can drop them (a socket keeps its connect-time session).
+                    session['admin_login_id'] = secrets.token_urlsafe(16)
                     next_url = request.args.get('next', '/')
-                    parsed = urlparse(next_url)
-                    if parsed.scheme or parsed.netloc or not next_url.startswith('/'):
+                    if not _is_local_redirect(next_url):
                         next_url = '/'
-                    return redirect(next_url)
+                    return redirect(_with_script_root(next_url))
                 return render_template('login.html', error='Invalid password')
             return render_template('login.html')
 """,
@@ -159,7 +202,7 @@ patch(
                 password = request.form.get('password', '')
                 user = None
                 if not name or name.lower() == 'admin':
-                    if _web_users.same_secret(password, self.web_viewer_password or ''):
+                    if self.web_viewer_password and _web_users.same_secret(password, self.web_viewer_password):
                         user = {'name': '', 'role': 'admin'}
                 else:
                     try:
@@ -174,14 +217,18 @@ patch(
                     session['authenticated'] = True
                     session['user'] = user['name']
                     session['role'] = user['role']
+                    if user['role'] == 'admin':
+                        session['authenticated_admin'] = True
+                        # Ties this login's Socket.IO connections together so logout
+                        # can drop them (a socket keeps its connect-time session).
+                        session['admin_login_id'] = secrets.token_urlsafe(16)
                     next_url = request.args.get('next', '/')
-                    parsed = urlparse(next_url)
-                    if parsed.scheme or parsed.netloc or not next_url.startswith('/'):
+                    if not _is_local_redirect(next_url):
                         next_url = '/'
                     if user['role'] != 'admin' and not _web_users.may_request(user, 'GET', next_url):
                         next_url = _web_users.first_page(user) or '/'
                     self.logger.info(f"Web viewer: login {user['name'] or 'admin'} ({user['role']}) from {address}")
-                    return redirect(next_url)
+                    return redirect(_with_script_root(next_url))
                 _web_users.login_failed(address)
                 self.logger.warning(f"Web viewer: failed login{' for ' + name if name else ''} from {address}")
                 return render_template('login.html', error='Invalid name or password')
@@ -191,15 +238,17 @@ patch(
 
 patch(
     APP,
-    """            \"\"\"Logout and clear session\"\"\"
-            session.pop('authenticated', None)
-            return redirect(url_for('login'))
-""",
-    """            \"\"\"Logout and clear session\"\"\"
+    """            login_id = session.get('admin_login_id')
             session.clear()
-            if not _wu_auth_on():
-                return redirect(url_for('index'))
-            return redirect(url_for('login'))
+            if login_id:
+                self._disconnect_login_sockets(login_id)
+            return redirect(url_for('index'))
+""",
+    """            login_id = session.get('admin_login_id')
+            session.clear()
+            if login_id:
+                self._disconnect_login_sockets(login_id)
+            return redirect(url_for('index'))
 
         @self.app.route('/users')
         def users_page():
@@ -221,7 +270,7 @@ patch(
                     'users': users, 'groups': groups, 'repeaters': reps,
                     'pages': [{'id': k, 'label': v['label'], 'path': v['path']} for k, v in _web_users.PAGES.items()],
                     'password_set': bool(self.web_viewer_password),
-                    'me': session.get('user') or ('admin' if session.get('authenticated') else None),
+                    'me': session.get('user') or ('admin' if session.get('authenticated_admin') else None),
                 })
             except Exception as e:
                 self.logger.error(f"Error in /api/users: {e}", exc_info=True)
@@ -296,10 +345,11 @@ patch(
             if _wu_from_ha():
                 return _wu_js('window.WEBUI_ME = ' + json.dumps({'auth': bool(_wu_auth_on()), 'user': None, 'role': 'admin',
                                                                   'pages': [], 'lang': _wu_lang(), 'ha': True}) + ';', False)
+            admin = bool(session.get('authenticated_admin'))
             me = {
                 'auth': bool(_wu_auth_on()),
-                'user': (user or {}).get('name') or ('admin' if session.get('authenticated') else None),
-                'role': (user or {}).get('role') or ('admin' if session.get('authenticated') or not _wu_auth_on() else None),
+                'user': (user or {}).get('name') or ('admin' if admin else None),
+                'role': (user or {}).get('role') or ('admin' if admin or not _wu_auth_on() else None),
                 'pages': [_web_users.PAGES[p]['path'] for p in (user or {}).get('pages') or [] if p in _web_users.PAGES],
                 'lang': _wu_lang(),
             }
@@ -334,8 +384,9 @@ patch(
                     at = html.find('</head>')
                     if at != -1 and '/webui/webui.js' not in html:
                         v = f"{_wu_lang()}-{int((_wu_data / 'ui_i18n.json').stat().st_mtime) if (_wu_data / 'ui_i18n.json').exists() else 0}"
-                        tags = (f'<script src="/webui/me.js"></script><script src="/webui/i18n.js?v={v}"></script>'
-                                f'<script src="/webui/webui.js?v={v}"></script>')
+                        root = request.script_root or ''   # the sidebar's ingress prefix (upstream ha_ingress)
+                        tags = (f'<script src="{root}/webui/me.js"></script><script src="{root}/webui/i18n.js?v={v}"></script>'
+                                f'<script src="{root}/webui/webui.js?v={v}" data-prefix="{root}"></script>')
                         response.set_data(html[:at] + tags + html[at:])
             except Exception as e:
                 self.logger.debug(f"webui inject: {e}")
@@ -343,15 +394,8 @@ patch(
 """,
 )
 
-# 3. no live connection for viewers; also needed when only accounts (no password) exist
-patch(
-    APP,
-    """                if self.web_viewer_password and not session.get('authenticated'):
-                    self.logger.warning(f"Rejected unauthenticated SocketIO connection from {client_id}")""",
-    """                if not self._wu_from_ha() and ((self._wu_auth_on() and not session.get('authenticated'))
-                                               or session.get('role') == 'viewer'):
-                    self.logger.warning(f"Rejected unauthenticated SocketIO connection from {client_id}")""",
-)
+# 3. no live connection for viewers: upstream's socket check (socket_clients.py) only lets authenticated_admin in
+#    whenever _auth_enforced() is true, and 1b makes that true with accounts too. Nothing to patch there.
 
 # 4. Repeater page: a viewer only gets its repeaters
 patch(
@@ -375,7 +419,7 @@ patch(
                                 </a>
                             </li>
                             <li>
-                                <a class="dropdown-item {{ 'active' if request.path == '/users' }}" href="/users">
+                                <a class="dropdown-item {{ 'active' if request.path == '/users' }}" href="{{ request.script_root }}/users">
                                     <i class="fas fa-users fa-fw me-2"></i>Users
                                 </a>
                             </li>""",

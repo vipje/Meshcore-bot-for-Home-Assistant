@@ -17,7 +17,7 @@ def check(cond, msg):
         fails.append(msg)
 
 
-app = open(os.path.join(TREE, "modules", "web_viewer", "app.py")).read()
+app = open(os.path.join(TREE, "modules", "web_viewer", "live_stream.py")).read()   # upstream v1.3.0 moved them
 check(not re.search(r"socketio\.emit\([^)]*room=None", app), "geen enkel live-bericht meer naar alle open pagina's")
 check(app.count("to=_sid)") == 6, f"zes soorten live-berichten alleen naar wie zich aanmeldde ({app.count('to=_sid)')})")
 

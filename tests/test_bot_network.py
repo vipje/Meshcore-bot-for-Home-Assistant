@@ -277,9 +277,10 @@ check(asyncio.run(empty.radio_stats()) == {} and asyncio.run(empty.firmware()) =
 with rb.db_manager.connection() as c:
     c.execute("""CREATE TABLE neighbor_links (id INTEGER PRIMARY KEY AUTOINCREMENT, self_public_key TEXT NOT NULL, neighbor_public_key TEXT NOT NULL,
                  first_seen TIMESTAMP, last_seen TIMESTAMP, observation_count INTEGER, snr_sum REAL, snr_count INTEGER, best_snr REAL, last_snr REAL,
+                 snr_in_sum REAL, snr_in_count INTEGER, best_snr_in REAL, last_snr_in REAL,
                  last_status TEXT, scopes TEXT)""")
     c.execute("""CREATE TABLE neighbor_observations (id INTEGER PRIMARY KEY AUTOINCREMENT, observed_at TIMESTAMP, self_public_key TEXT,
-                 neighbor_public_key TEXT, snr REAL, heard_secs_ago INTEGER, scopes TEXT, status TEXT)""")
+                 neighbor_public_key TEXT, snr REAL, snr_in REAL, heard_secs_ago INTEGER, scopes TEXT, status TEXT)""")
     c.execute("CREATE UNIQUE INDEX nl_pair ON neighbor_links (self_public_key, neighbor_public_key)")
     from datetime import datetime, timezone, timedelta
     iso = lambda d: (datetime.now(timezone.utc) - timedelta(days=d)).isoformat()

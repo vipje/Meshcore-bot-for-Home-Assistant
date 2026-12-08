@@ -37,8 +37,14 @@ patch(
                 this.lastActivity = null;
                 this.pingInterval = null;
 
-                this.initializeSocket();
-                this.startPingInterval();
+                // Live Socket.IO stays admin-only when a password is configured
+                // (packet/message streams can include private mesh traffic).
+                if (IS_ADMIN) {
+                    this.initializeSocket();
+                    this.startPingInterval();
+                } else {
+                    this.updateConnectionStatus('Login for live updates', 'disconnected');
+                }
             }
 """,
     """            constructor() {
@@ -48,10 +54,13 @@ patch(
                 this.lastActivity = null;
                 this.pingInterval = null;
                 // (add-on) no connection yet: it starts when a page asks for connectionManager.socket
+                if (!IS_ADMIN) {
+                    this.updateConnectionStatus('Login for live updates', 'disconnected');
+                }
             }
 
             get socket() {
-                if (!this._socket && !this._starting) {
+                if (!this._socket && !this._starting && IS_ADMIN) {
                     this._starting = true;
                     this.initializeSocket();
                     this.startPingInterval();

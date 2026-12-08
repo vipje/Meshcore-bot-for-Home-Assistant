@@ -69,12 +69,6 @@ patch_channel_message_length_guard.py
 # bericht krijgt i.p.v. stilte. Zie local_patches/patch_disabled_command_notice.py.
 patch_disabled_command_notice.py
 
-# Achtste patch: webhook_service.py kapt lange berichten af i.p.v. ze te
-# splitsen - met max_message_length nu op 140 (de meshcore-telefoon-app kan
-# zelf maar ~142 tekens sturen) zou een langere P2000-melding via HA anders
-# gewoon zijn staart kwijtraken. Splitst i.p.v. afkapt. Zie
-# local_patches/patch_webhook_chunking.py.
-patch_webhook_chunking.py
 
 # Negende patch: rain-commando's grens-temperatuurhint ("34°F" bij twijfel
 # tussen regen/sneeuw/ijzel) en aqi's grapteksten over andere planeten stonden
@@ -127,14 +121,11 @@ patch_greeter_skip_bots.py
 # Greeter: a greeting that ends in "|" sends the mesh info as its own message (instead of glued to the last part).
 patch_greeter_mesh_info_message.py
 
-# Greeter: the rollout (only marking people, no greetings) runs once, not again every week; see the patch.
-patch_greeter_rollout_once.py
 
 # `help` in a channel with its own commands (such as #f1 for `f1`) lists only those; see local_shared/channel_help.py.
 patch_channel_help.py
 
 # The webhook's secret token is a password field on its card (upstream shows it in clear).
-patch_webhook_secret_password.py
 
 # The dashboard's "Bots" page: tick who is a bot. Same hand-made lists as the `botlist` command.
 # See local_patches/patch_webviewer_bots.py, local_shared/bots_admin.py and local_web/bots.html.
@@ -218,8 +209,6 @@ patch_webviewer_quiet.py
 # Dashboard: the live connection (socket.io) only starts on pages that use it (Realtime, Logs, Mesh).
 patch_webviewer_lazy_socket.py
 
-# Greeter: the delayed greeting was never sent (it took its own "greeted" mark for an earlier greeting).
-patch_greeter_delayed.py
 
 # Languages only in our own catalogue (Danish) count as available for AutoLanguage.
 patch_local_languages.py
@@ -233,5 +222,3 @@ patch_greeter_language.py
 # Greeter: the greeting as a DM to the new person (card option, default DM; fallback channel or nothing).
 patch_greeter_dm.py
 
-# Plugins page: a card says which of its settings an add-on option or override.ini sets again at every start (issue #1).
-patch_startup_overrides.py

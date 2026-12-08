@@ -23,4 +23,6 @@ CONNECTION_TYPE=$(jq -r '.connection.type // "tcp"' /data/options.json)
 bashio::log.info "Starting meshcore-bot '${BOT_NAME}' via ${CONNECTION_TYPE}..."
 
 cd /opt/meshcore-bot
+# Settings an option or override.ini sets at every start: read-only on the plugin cards (upstream's managed keys).
+export MESHCORE_HA_MANAGED_KEYS=/data/ha_managed_keys.json
 exec python3 meshcore_bot.py --config /data/config.ini

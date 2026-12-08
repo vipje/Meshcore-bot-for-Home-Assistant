@@ -1301,6 +1301,25 @@
       "help": "p2000: letzte Meldung. p2000 3 | p2000 spoed | p2000 <Ort> | p2000 vandaag (Zählung 24 h). Nur hier und per DM.",
       "none": "Noch keine P2000-Meldungen bekannt.",
       "none_place": "Keine P2000-Meldung für {place} gefunden."
+    },
+    "sportres": {
+      "help_result": "ergebnis <Team|Wettbewerb>: letztes Ergebnis oder Live-Stand, z.B. ergebnis bayern, ergebnis bundesliga",
+      "help_fixtures": "spielplan <Team|Wettbewerb>: nächste Spiele, z.B. spielplan bayern",
+      "help_standings": "tabelle <Team|Wettbewerb>: die Tabelle, z.B. tabelle bundesliga",
+      "usage_result": "Benutzung: ergebnis <Team oder Wettbewerb>, z.B. ergebnis bayern oder ergebnis bundesliga",
+      "usage_fixtures": "Benutzung: spielplan <Team oder Wettbewerb>, z.B. spielplan bayern",
+      "usage_standings": "Benutzung: tabelle <Team oder Wettbewerb>, z.B. tabelle bundesliga",
+      "days": "Mo,Di,Mi,Do,Fr,Sa,So",
+      "date": "{wd} {d}.{m}.",
+      "live": "LIVE",
+      "not_found": "Kein Team oder Wettbewerb gefunden für '{query}'.",
+      "many": "Mehrere Teams: {names}. Bitte den vollen Namen eingeben.",
+      "no_results": "Keine aktuellen Ergebnisse für {name}.",
+      "no_fixtures": "Keine kommenden Spiele für {name} gefunden.",
+      "no_standings": "Keine Tabelle für {name}.",
+      "played": "{n} Sp.",
+      "not_ranked": "nicht in den Top 25",
+      "error": "Sportdaten sind gerade nicht verfügbar, bitte später versuchen."
     }
   },
   "common": {

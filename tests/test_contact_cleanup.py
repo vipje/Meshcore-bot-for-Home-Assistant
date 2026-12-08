@@ -1,5 +1,5 @@
 """ContactCleanup: when the radio's list is full of repeaters that are all still heard, far repeaters make room
-(trim_active_repeaters), never people, direct neighbours, repeaters meshcore-ha follows, RepeaterWatch's list,
+(trim_active_repeaters), never people, direct neighbours, repeaters meshcore-ha follows, Repeater Watch's list,
 starred or favourites. Runs in the simulated build tree: test_contact_cleanup.py <tree>."""
 import configparser
 import contextlib
@@ -96,14 +96,14 @@ with db.connection() as c:
     c.execute("INSERT INTO neighbor_links VALUES (?, datetime('now'))", ("d1e2f3" + "1" * 58,))
     c.commit()
 cfg = configparser.ConfigParser()
-cfg["RepeaterWatch"] = {"extra": "984d, Naam-Repeater"}
+cfg["Repeater_Watch"] = {"watch": "984d, Naam-Repeater"}
 cfg["ContactCleanup"] = {"enabled": "true"}
 svc = C.ContactCleanupService.__new__(C.ContactCleanupService)
 svc.bot = types.SimpleNamespace(config=cfg, db_manager=db)
 svc.logger = logging.getLogger("cc")
 pre = svc._protected_prefixes()
 check("a1b2c3d4e5" in pre and "0ld0ld0ld0" not in pre, f"meshcore-ha-repeaters van de laatste 30 dagen ({pre})")
-check("d1e2f3111111" in pre and "984d" in pre, "directe buren en RepeaterWatch-voorvoegsels")
+check("d1e2f3111111" in pre and "984d" in pre, "directe buren en Repeater Watch-voorvoegsels")
 check(C.ContactCleanupService.__init__ and any(f["key"] == "trim_active_repeaters" and f["default"] is True
       for f in C.ContactCleanupService.settings_schema), "kaartveld, standaard aan")
 

@@ -919,6 +919,25 @@
       "help": "p2000: latest message. p2000 3 | p2000 spoed | p2000 <place> | p2000 vandaag (24 h count). Only here and by DM.",
       "none": "No P2000 messages known yet.",
       "none_place": "No P2000 message found for {place}."
+    },
+    "sportres": {
+      "help_result": "result <team|competition>: latest result or live score, e.g. result psv, result nfl",
+      "help_fixtures": "fixtures <team|competition>: upcoming matches, e.g. fixtures psv, fixtures nba",
+      "help_standings": "standings <team|competition>: the table, e.g. standings epl, standings ncaaf",
+      "usage_result": "Use: result <team or competition>, e.g. result psv or result epl",
+      "usage_fixtures": "Use: fixtures <team or competition>, e.g. fixtures psv or fixtures epl",
+      "usage_standings": "Use: standings <team or competition>, e.g. standings epl or standings ajax",
+      "days": "Mon,Tue,Wed,Thu,Fri,Sat,Sun",
+      "date": "{wd} {m}/{d}",
+      "live": "LIVE",
+      "not_found": "No team or competition found for '{query}'.",
+      "many": "Several teams: {names}. Type the full name.",
+      "no_results": "No recent results for {name}.",
+      "no_fixtures": "No upcoming matches found for {name}.",
+      "no_standings": "No standings for {name}.",
+      "played": "{n} played",
+      "not_ranked": "not in the top 25",
+      "error": "Sports data is not available right now, try again later."
     }
   },
   "services": {

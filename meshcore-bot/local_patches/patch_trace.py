@@ -5,7 +5,7 @@ Found 2026-09-30 in #bot: "trace" from someone 5 hops away failed every time ("N
 da,69,04,68,37,68,04,69,da)"). Without Trace_Command keys in config.ini the runner waited 1 s + 0.5 s per hop, 5.5 s
 for that 9-hop round trip, and then sent the trace a second time. Over LoRa every hop takes its airtime plus a
 retransmit delay, so a round trip of 9 hops needs well over 5.5 s. Now:
-- the defaults match the card (1.5 s per hop, base 2 s); a value on the card still wins;
+- the defaults match the card (1.5 s per hop, base 2 s): upstream v1.3.0 has these defaults itself;
 - "tracert" (as people type it from other bots) is a keyword of trace;
 - a timeout answers with commands.trace.timeout (hops, seconds, path, and a tip to try a shorter path).
 """
@@ -27,15 +27,6 @@ def patch(path: str, old: str, new: str) -> None:
     p.write_text(text.replace(old, new))
     print(f"Patched {path}")
 
-
-patch(
-    "modules/trace_runner.py",
-    """    per_hop = bot.config.getfloat("Trace_Command", "timeout_per_hop_seconds", fallback=0.5)
-    base = bot.config.getfloat("Trace_Command", "timeout_base_seconds", fallback=1.0)""",
-    """    # (add-on) defaults as on the card: 0.5 s per hop was too short for real LoRa hops (airtime + retransmit delay)
-    per_hop = bot.config.getfloat("Trace_Command", "timeout_per_hop_seconds", fallback=1.5)
-    base = bot.config.getfloat("Trace_Command", "timeout_base_seconds", fallback=2.0)""",
-)
 
 patch(
     "modules/commands/trace_command.py",

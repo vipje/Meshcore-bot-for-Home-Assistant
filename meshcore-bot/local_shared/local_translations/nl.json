@@ -1301,6 +1301,25 @@
       "help": "p2000: laatste melding. p2000 3 | p2000 spoed | p2000 <plaats> | p2000 vandaag (telling 24 u). Alleen hier en via DM.",
       "none": "Nog geen P2000-meldingen bekend.",
       "none_place": "Geen P2000-melding gevonden voor {place}."
+    },
+    "sportres": {
+      "help_result": "uitslag <team|competitie>: laatste uitslag of live stand, bv. uitslag psv, uitslag eredivisie",
+      "help_fixtures": "programma <team|competitie>: komende wedstrijden, bv. programma psv, programma eredivisie",
+      "help_standings": "stand <team|competitie>: de stand, bv. stand eredivisie, stand ajax",
+      "usage_result": "Gebruik: uitslag <team of competitie>, bv. uitslag psv of uitslag eredivisie",
+      "usage_fixtures": "Gebruik: programma <team of competitie>, bv. programma psv of programma eredivisie",
+      "usage_standings": "Gebruik: stand <team of competitie>, bv. stand eredivisie of stand ajax",
+      "days": "ma,di,wo,do,vr,za,zo",
+      "date": "{wd} {d}/{m}",
+      "live": "LIVE",
+      "not_found": "Geen team of competitie gevonden voor '{query}'.",
+      "many": "Meerdere teams: {names}. Typ de volledige naam.",
+      "no_results": "Geen recente uitslagen voor {name}.",
+      "no_fixtures": "Geen komende wedstrijden gevonden voor {name}.",
+      "no_standings": "Geen stand voor {name}.",
+      "played": "{n} gesp.",
+      "not_ranked": "niet in de top 25",
+      "error": "Sportgegevens zijn nu niet beschikbaar, probeer het later."
     }
   },
   "common": {
