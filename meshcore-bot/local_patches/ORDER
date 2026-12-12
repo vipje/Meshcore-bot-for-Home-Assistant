@@ -226,3 +226,6 @@ patch_greeter_language.py
 # Greeter: the greeting as a DM to the new person (card option, default DM; fallback channel or nothing).
 patch_greeter_dm.py
 
+
+# Weather: [Weather] forecast_details picks which details a NOAA wx reply carries and in which order (GitHub #13).
+patch_wx_details.py

@@ -14,6 +14,9 @@ ROOT = pathlib.Path.cwd()
 EXAMPLE = ROOT / "config.ini.example"
 
 KEYS = {
+    "Weather": [
+        ("forecast_details", "", "add-on: details in a NOAA wx reply, in order (humidity, dew_point, visibility, rain, gusts, pressure, uv); empty = all"),
+    ],
     "Bot": [
         ("protect_starred", "true", "add-on: keep contacts starred on the dashboard as favourites on the radio"),
         ("keep_radio_favourites", "true", "add-on: never remove the radio's favourites during contact cleanup"),
