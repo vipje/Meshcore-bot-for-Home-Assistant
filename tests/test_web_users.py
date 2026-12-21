@@ -197,7 +197,7 @@ check(r.status_code == 200, "met add-on-wachtwoord mag het eerste account een ki
 
 # the translation table itself
 table = json.load(open(os.path.join(TREE, "modules/local_data/ui_i18n.json"), encoding="utf-8"))
-check(set(table) >= {"nl", "de", "fr", "da"}, "woordenlijst voor nl, de, fr, da")
+check(set(table) >= {"nl", "de", "fr", "da", "es"}, "woordenlijst voor nl, de, fr, da, es")
 for lang, t in table.items():
     bad = [k for k, val in t.items() if k != "__patterns" and (not isinstance(val, str) or not val.strip())]
     check(not bad, f"{lang}: geen lege vertalingen ({bad[:5]})")
