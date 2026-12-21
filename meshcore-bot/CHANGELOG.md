@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.7.2
+
+- **Dashboard in Spanish**: with *es* under *Language* the dashboard is now in Spanish too. Translation by Watanakas.
+- **US weather (NOAA)**: the weather card has a new setting, *Details in the reply*. Choose which details a `wx` reply
+  carries and in which order (for example `rain, gusts`), so the next period (Tonight, or the next day at night) still
+  fits. Empty: all details, as before.
+- **Help links in your own language**: the command list link in `help` points to the list in the asker's language.
+- **Stale contacts**: a contact the radio no longer has counts as removed, instead of showing up again and again as
+  "Code 2" on the Problems page.
+
 ## 1.7.1
 
 - **Repeater, Radar and Bot network pages**: the charts work again. Since 1.7.0 (meshcore-bot v1.3.0) the dashboard no
