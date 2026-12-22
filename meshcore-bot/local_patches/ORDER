@@ -229,3 +229,9 @@ patch_greeter_dm.py
 
 # Weather: [Weather] forecast_details picks which details a NOAA wx reply carries and in which order (GitHub #13).
 patch_wx_details.py
+
+# Weather: US state names as two-letter codes without the optional library us (GitHub #13).
+patch_us_state_fallback.py
+
+# Weather: [Weather] wind_arrow_downwind turns the wind arrow round, as on weather maps (GitHub #13).
+patch_wind_arrow.py

@@ -16,6 +16,7 @@ EXAMPLE = ROOT / "config.ini.example"
 KEYS = {
     "Weather": [
         ("forecast_details", "", "add-on: details in a NOAA wx reply, in order (humidity, dew_point, visibility, rain, gusts, pressure, uv); empty = all"),
+        ("wind_arrow_downwind", "false", "add-on: true = the wind arrow points where the wind goes (as on weather maps); the letters stay where it comes from"),
     ],
     "Bot": [
         ("protect_starred", "true", "add-on: keep contacts starred on the dashboard as favourites on the radio"),
