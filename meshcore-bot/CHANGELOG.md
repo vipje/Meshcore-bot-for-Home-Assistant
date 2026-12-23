@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7.3
+
+- **US state as two-letter code**: a `wx` reply names a US place as "Princeton, WV" again instead of
+  "Princeton, West Virginia". The bot needed an extra library for this that the add-on did not have; the states are
+  now built in. That leaves more room for the forecast.
+- **Wind arrow, your choice**: a new switch on the weather card, *Wind arrow points where the wind goes*. The letters
+  always name where the wind comes from (a south wind is S). Off: the arrow points there too (⬇️S), as before. On: it
+  points where the wind goes, as on weather maps (⬆️S). For every weather source.
+
 ## 1.7.2
 
 - **Dashboard in Spanish**: with *es* under *Language* the dashboard is now in Spanish too. Translation by Watanakas.
